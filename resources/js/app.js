@@ -115,4 +115,33 @@ ready(() => {
         const [file] = imageInput.files;
         if (file && preview) preview.src = URL.createObjectURL(file);
     });
+
+    const colorLuminance = (hex) => {
+        const channels = hex.match(/[a-f\d]{2}/gi)?.map((channel) => parseInt(channel, 16) / 255) ?? [0, 0, 0];
+        const linear = channels.map((channel) => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
+        return (.2126 * linear[0]) + (.7152 * linear[1]) + (.0722 * linear[2]);
+    };
+    const contrastRatio = (first, second) => {
+        const lighter = Math.max(colorLuminance(first), colorLuminance(second));
+        const darker = Math.min(colorLuminance(first), colorLuminance(second));
+        return (lighter + .05) / (darker + .05);
+    };
+
+    document.querySelectorAll('[data-color-control]').forEach((control) => {
+        const input = control.querySelector('[data-theme-color]');
+        const status = control.querySelector('[data-color-contrast-status]');
+        if (!input || !status) return;
+
+        const updateStatus = () => {
+            const ratio = contrastRatio(input.value, '#08080a');
+            const needsFallback = ratio < 4.5;
+            status.textContent = needsFallback
+                ? 'Low contrast on dark areas; a readable accent is applied automatically.'
+                : `Readable on dark areas (${ratio.toFixed(1)}:1 contrast).`;
+            status.classList.toggle('contrast-warning', needsFallback);
+        };
+
+        input.addEventListener('input', updateStatus);
+        updateStatus();
+    });
 });

@@ -7,8 +7,21 @@
     <meta name="description" content="{{ $event->title }} — birthday invitation for {{ $event->celebrant_name }}">
     <title>{{ $event->title }} · {{ $event->celebrant_name }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @php
+        $accentOnDark = \App\Support\AccessibleColor::onBackground($event->accent_color, '#08080a');
+        $hotOnDark = \App\Support\AccessibleColor::onBackground($event->secondary_color, '#08080a', [$event->accent_color]);
+        $accentContrast = \App\Support\AccessibleColor::foregroundFor($event->accent_color);
+        $hotContrast = \App\Support\AccessibleColor::foregroundFor($event->secondary_color);
+    @endphp
     <style>
-        :root { --accent: {{ $event->accent_color }}; --hot: {{ $event->secondary_color }}; }
+        :root {
+            --accent: {{ $event->accent_color }};
+            --accent-on-dark: {{ $accentOnDark }};
+            --accent-contrast: {{ $accentContrast }};
+            --hot: {{ $event->secondary_color }};
+            --hot-on-dark: {{ $hotOnDark }};
+            --hot-contrast: {{ $hotContrast }};
+        }
     </style>
 </head>
 <body class="invitation-page">

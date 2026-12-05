@@ -9,6 +9,7 @@ use App\Models\Guest;
 use App\Models\ReminderRule;
 use App\Models\RsvpQuestion;
 use App\Models\User;
+use App\Support\AccessibleColor;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
@@ -111,6 +112,29 @@ class ExampleTest extends TestCase
 
         $this->assertSame('celebrants/existing.jpg', $event->fresh()->hero_image);
         Storage::disk('public')->assertExists('celebrants/existing.jpg');
+    }
+
+    public function test_dark_theme_colors_receive_accessible_foreground_fallbacks(): void
+    {
+        $event = $this->createEvent();
+        $event->update([
+            'accent_color' => '#000000',
+            'secondary_color' => '#000000',
+        ]);
+
+        $this->get(route('invitation'))
+            ->assertOk()
+            ->assertSee('--accent-on-dark: #f4f0e8', false)
+            ->assertSee('--hot-on-dark: #f4f0e8', false)
+            ->assertSee('--hot-contrast: #f4f0e8', false);
+
+        $this->assertGreaterThanOrEqual(
+            4.5,
+            AccessibleColor::contrastRatio(
+                AccessibleColor::onBackground('#000000', '#08080a'),
+                '#08080a',
+            ),
+        );
     }
 
     public function test_valid_portrait_upload_works_when_realpath_is_unavailable(): void

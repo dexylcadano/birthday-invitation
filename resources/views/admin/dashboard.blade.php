@@ -82,8 +82,14 @@
                     </div>
 
                     <div class="admin-grid two">
-                        <label>Gold accent<input type="color" name="accent_color" value="{{ old('accent_color', $event->accent_color) }}"></label>
-                        <label>Electric accent<input type="color" name="secondary_color" value="{{ old('secondary_color', $event->secondary_color) }}"></label>
+                        <div class="color-control" data-color-control>
+                            <label>Gold accent<input type="color" name="accent_color" value="{{ old('accent_color', $event->accent_color) }}" data-theme-color></label>
+                            <small data-color-contrast-status aria-live="polite"></small>
+                        </div>
+                        <div class="color-control" data-color-control>
+                            <label>Electric accent<input type="color" name="secondary_color" value="{{ old('secondary_color', $event->secondary_color) }}" data-theme-color></label>
+                            <small data-color-contrast-status aria-live="polite"></small>
+                        </div>
                         <label>Email subject *<input name="invitation_subject" value="{{ old('invitation_subject', $event->invitation_subject) }}" required></label>
                         <label class="check-control"><input type="checkbox" name="is_published" value="1" @checked($event->is_published)><span>Public invitation is live</span></label>
                     </div>
