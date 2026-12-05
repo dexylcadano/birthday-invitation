@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "./invitation-design.css" layer(components);
+
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+@theme {
+    --color-burgundy: #720D19;
+    --color-wine: #8D1426;
+    --color-cream: #F6F0E6;
+    --color-chrome: #C7C9CE;
+    --color-jet: #171416;
+    --color-vintage-gold: #D9B66D;
+    --color-pop-pink: #DA4D82;
+    --font-display: "Bodoni Moda", Georgia, serif;
+    --font-script: "Great Vibes", cursive;
+    --font-body: Montserrat, Arial, sans-serif;
+    --breakpoint-tablet: 48.0625rem;
+}
+
+@layer base {
+    /* Retain the invitation's established rhythm when enabling Tailwind Preflight. */
+    h1 { margin-bottom: .67em; }
+    h2 { margin-bottom: .83em; }
+    h3 { margin-bottom: 1em; }
+    p { margin-bottom: 1em; }
+    a { text-decoration: underline; }
+    dialog { margin: auto; }
+}
+
+@import "./invitation-integration.css";
