@@ -20,6 +20,52 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_imported_invitation_preserves_personalized_guest_fields(): void
+    {
+        $event = $this->createEvent();
+        $guest = Guest::query()->create([
+            'event_id' => $event->id,
+            'full_name' => 'Invited Guest',
+            'email' => 'invited@example.com',
+        ]);
+
+        $this->get(route('invitation', ['invite' => $guest->token]))
+            ->assertOk()
+            ->assertSee('id="open-envelope"', false)
+            ->assertSee('data-target="'.$event->event_at->toIso8601String().'"', false)
+            ->assertSee('value="'.$guest->token.'"', false)
+            ->assertSee('value="Invited Guest"', false)
+            ->assertSee('value="invited@example.com"', false)
+            ->assertSee('name="email_consent"', false)
+            ->assertSee('value="maybe"', false)
+            ->assertDontSee('name="contact_number"', false)
+            ->assertDontSee('data-preview=', false);
+    }
+
+    public function test_invitation_exposes_validation_feedback(): void
+    {
+        $event = $this->createEvent();
+
+        $errors = new \Illuminate\Support\ViewErrorBag;
+        $errors->put('default', new \Illuminate\Support\MessageBag([
+            'attendance' => ['Please choose an attendance option.'],
+        ]));
+        $this->view('invitation', ['event' => $event, 'guest' => null, 'errors' => $errors])
+            ->assertSee('data-rsvp-feedback="true"', false)
+            ->assertSee('role="alert"', false)
+            ->assertSee('Please choose an attendance option.');
+    }
+
+    public function test_invitation_success_uses_real_server_confirmation(): void
+    {
+        $this->createEvent();
+        $this->withSession(['rsvp_success' => 'Your RSVP is in. The host has saved your response.'])
+            ->get(route('invitation'))
+            ->assertOk()
+            ->assertSee('data-rsvp-feedback="true"', false)
+            ->assertSee('Your RSVP is in. The host has saved your response.');
+    }
+
     public function test_public_invitation_renders_and_accepts_a_dynamic_rsvp(): void
     {
         $event = $this->createEvent();
