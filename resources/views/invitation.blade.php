@@ -1,233 +1,95 @@
+@php($eventDate = $event->event_at->copy()->timezone($event->timezone))
 <!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#08080a">
-    <meta name="description" content="{{ $event->title }} — birthday invitation for {{ $event->celebrant_name }}">
-    <title>{{ $event->title }} · {{ $event->celebrant_name }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @php
-        $accentOnDark = \App\Support\AccessibleColor::onBackground($event->accent_color, '#08080a');
-        $hotOnDark = \App\Support\AccessibleColor::onBackground($event->secondary_color, '#08080a', [$event->accent_color]);
-        $accentContrast = \App\Support\AccessibleColor::foregroundFor($event->accent_color);
-        $hotContrast = \App\Support\AccessibleColor::foregroundFor($event->secondary_color);
-    @endphp
-    <style>
-        :root {
-            --accent: {{ $event->accent_color }};
-            --accent-on-dark: {{ $accentOnDark }};
-            --accent-contrast: {{ $accentContrast }};
-            --hot: {{ $event->secondary_color }};
-            --hot-on-dark: {{ $hotOnDark }};
-            --hot-contrast: {{ $hotContrast }};
-        }
-    </style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#720D19"><meta name="description" content="An evening of disco glamour. A birthday celebration on {{ $eventDate->format('F d, Y') }}."><title>{{ $event->title }} · {{ $event->celebrant_name }}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+@vite(['resources/css/invitation.css', 'resources/js/invitation.js'])
+<style>:root { --host-accent: {{ preg_match('/^#[0-9a-fA-F]{6}$/', (string) $event->accent_color) ? $event->accent_color : '#D9B66D' }}; --host-secondary: {{ preg_match('/^#[0-9a-fA-F]{6}$/', (string) $event->secondary_color) ? $event->secondary_color : '#DA4D82' }}; }</style>
 </head>
-<body class="invitation-page">
-    <a class="skip-link" href="#main">Skip to invitation</a>
-
-    <div class="invitation-gate" id="invitationGate" role="dialog" aria-labelledby="gateTitle" aria-describedby="gateDescription">
-        <div class="gate-grain" aria-hidden="true"></div>
-        <p class="gate-kicker">A private invitation</p>
-        <h1 id="gateTitle">{{ $event->celebrant_name }}</h1>
-        <p id="gateDescription">One night. A new era.</p>
-        <button class="button button-light" type="button" id="openInvitation">Open the invitation</button>
-        <p class="gate-date">{{ $event->event_at->timezone($event->timezone)->format('d · m · Y') }}</p>
-    </div>
-
-    <header class="site-header" id="top">
-        <a class="wordmark" href="#top" aria-label="Back to top">I/A</a>
-        <nav aria-label="Invitation sections">
-            <a href="#details">Details</a>
-            <a href="#dress-code">The look</a>
-            <a href="#program">Program</a>
-            <a class="nav-rsvp" href="#rsvp">RSVP</a>
-        </nav>
-    </header>
-
-    <main id="main">
-        <section class="hero" aria-labelledby="heroTitle">
-            <div class="hero-copy reveal">
-                <p class="eyebrow">{{ $event->eyebrow }}</p>
-                <h1 id="heroTitle"><span>{{ $event->celebrant_name }}</span><em>{{ $event->headline }}</em></h1>
-                <p class="hero-intro">{{ $event->description }}</p>
-                <a class="text-link" href="#details">Enter the celebration</a>
-            </div>
-
-            <div class="portrait-stage reveal" data-portrait-stage>
-                <div class="portrait-number" aria-hidden="true">{{ $event->age ?: 'XX' }}</div>
-                <div class="portrait-frame">
-                    <img
-                        src="{{ $event->hero_image ? asset('storage/'.$event->hero_image) : asset('images/portrait-placeholder.svg') }}"
-                        alt="{{ $event->hero_image_alt ?: 'Celebrant portrait placeholder' }}"
-                        style="object-position: {{ $event->portrait_x }}% {{ $event->portrait_y }}%; transform: scale({{ $event->portrait_scale }});"
-                    >
-                </div>
-                <p class="portrait-caption">An original celebration of style, reinvention & joy</p>
-            </div>
-
-            <div class="hero-marquee" aria-hidden="true">
-                <div>ICON / AFTER DARK · {{ strtoupper($event->celebrant_name) }} · OWN THE NIGHT · </div>
-            </div>
-        </section>
-
-        <section class="countdown-section" aria-label="Countdown to the party">
-            <p>The night begins in</p>
-            <div class="countdown" data-countdown="{{ $event->event_at->copy()->timezone($event->timezone)->toIso8601String() }}">
-                <div><strong data-days>00</strong><span>Days</span></div>
-                <div><strong data-hours>00</strong><span>Hours</span></div>
-                <div><strong data-minutes>00</strong><span>Minutes</span></div>
-                <div><strong data-seconds>00</strong><span>Seconds</span></div>
-            </div>
-        </section>
-
-        <section class="details-section section-shell" id="details" aria-labelledby="detailsTitle">
-            <div class="section-index reveal"><span>The invitation</span><span>{{ $event->event_at->timezone($event->timezone)->format('Y') }}</span></div>
-            <div class="details-grid">
-                <div class="display-date reveal">
-                    <span>{{ $event->event_at->timezone($event->timezone)->format('M') }}</span>
-                    <strong>{{ $event->event_at->timezone($event->timezone)->format('d') }}</strong>
-                    <span>{{ $event->event_at->timezone($event->timezone)->format('l') }}</span>
-                </div>
-                <div class="details-copy reveal">
-                    <p class="eyebrow">Save the date</p>
-                    <h2 id="detailsTitle">Come as you are.<br>Leave as an icon.</h2>
-                    <dl class="detail-list">
-                        <div><dt>When</dt><dd>{{ $event->event_at->timezone($event->timezone)->format('F j, Y · g:i A') }}</dd></div>
-                        <div><dt>Where</dt><dd>{{ $event->venue_name }}<br><span>{{ $event->venue_address }}</span></dd></div>
-                        @if($event->rsvp_deadline)
-                            <div><dt>Reply by</dt><dd>{{ $event->rsvp_deadline->timezone($event->timezone)->format('F j, Y') }}</dd></div>
-                        @endif
-                    </dl>
-                    @if($event->maps_url)
-                        <a class="button button-outline" href="{{ $event->maps_url }}" target="_blank" rel="noreferrer">View the venue</a>
-                    @endif
-                </div>
-            </div>
-        </section>
-
-        <section class="dress-section" id="dress-code" aria-labelledby="dressTitle">
-            <div class="dress-visual reveal" aria-hidden="true">
-                <span class="dress-word dress-word-one">Bold</span>
-                <span class="dress-word dress-word-two">Electric</span>
-                <span class="dress-word dress-word-three">You</span>
-                <div class="disco-orbit"><i></i></div>
-            </div>
-            <div class="dress-copy reveal">
-                <p class="eyebrow">The look</p>
-                <h2 id="dressTitle">{{ $event->dress_code_title }}</h2>
-                <p>{{ $event->dress_code_body }}</p>
-                <div class="palette" aria-label="Suggested color palette">
-                    <span style="--swatch:#0a0a0c">Black</span>
-                    <span style="--swatch:#f3efe7">Ivory</span>
-                    <span style="--swatch:#b9bbc0">Silver</span>
-                    <span style="--swatch:{{ $event->secondary_color }}">Electric pink</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="program-section section-shell" id="program" aria-labelledby="programTitle">
-            <div class="program-heading reveal">
-                <p class="eyebrow">The program</p>
-                <h2 id="programTitle">One night,<br>told in chapters.</h2>
-            </div>
-            <ol class="timeline">
-                @foreach($event->programItems as $item)
-                    <li class="reveal">
-                        <time>{{ $item->time_label }}</time>
-                        <div><h3>{{ $item->title }}</h3><p>{{ $item->description }}</p></div>
-                    </li>
-                @endforeach
-            </ol>
-        </section>
-
-        <section class="rsvp-section" id="rsvp" aria-labelledby="rsvpTitle">
-            <div class="rsvp-intro reveal">
-                <p class="eyebrow">Your reply</p>
-                <h2 id="rsvpTitle">Will we see you<br>under the lights?</h2>
-                <p>{{ $guest ? 'This invitation was prepared for '.$guest->full_name.'.' : 'Tell us if you can make it. Every answer is saved securely for the host.' }}</p>
-            </div>
-
-            <div class="rsvp-card reveal">
-                @if(session('rsvp_success'))
-                    <div class="form-notice success" role="status">{{ session('rsvp_success') }}</div>
-                @endif
-                @if($errors->any())
-                    <div class="form-notice error" role="alert">
-                        <strong>Please check your response.</strong>
-                        <ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
-                    </div>
-                @endif
-
-                <form action="{{ route('rsvp.store') }}" method="post" novalidate>
-                    @csrf
-                    <input type="hidden" name="invite_token" value="{{ $guest?->token }}">
-                    <div class="trap" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
-
-                    <div class="field-grid">
-                        <label>Full name <input type="text" name="full_name" value="{{ old('full_name', $guest?->full_name) }}" required autocomplete="name"></label>
-                        <label>Email <input type="email" name="email" value="{{ old('email', $guest?->email) }}" required autocomplete="email"></label>
-                    </div>
-
-                    <fieldset class="choice-field">
-                        <legend>Can you join us?</legend>
-                        <div class="attendance-options">
-                            @foreach(['attending' => 'Absolutely', 'maybe' => 'Not sure yet', 'declined' => 'Celebrating from afar'] as $value => $label)
-                                <label><input type="radio" name="attendance" value="{{ $value }}" @checked(old('attendance') === $value) required><span>{{ $label }}</span></label>
-                            @endforeach
-                        </div>
-                    </fieldset>
-
-                    <label>Number attending
-                        <select name="guest_count" required>
-                            @foreach(range(1, 10) as $count)<option value="{{ $count }}" @selected((int) old('guest_count', 1) === $count)>{{ $count }}</option>@endforeach
-                        </select>
-                    </label>
-
-                    @foreach($event->questions as $question)
-                        <div class="dynamic-question">
-                            @if($question->type === 'textarea')
-                                <label>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif
-                                    <textarea name="questions[{{ $question->id }}]" rows="4" @required($question->is_required)>{{ old('questions.'.$question->id) }}</textarea>
-                                </label>
-                            @elseif($question->type === 'text')
-                                <label>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif
-                                    <input type="text" name="questions[{{ $question->id }}]" value="{{ old('questions.'.$question->id) }}" @required($question->is_required)>
-                                </label>
-                            @elseif($question->type === 'select')
-                                <label>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif
-                                    <select name="questions[{{ $question->id }}]" @required($question->is_required)>
-                                        <option value="">Choose one</option>
-                                        @foreach($question->options ?? [] as $option)<option @selected(old('questions.'.$question->id) === $option)>{{ $option }}</option>@endforeach
-                                    </select>
-                                </label>
-                            @else
-                                <fieldset class="choice-field"><legend>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif</legend>
-                                    <div class="stacked-options">
-                                        @foreach($question->options ?? [] as $option)
-                                            <label><input type="{{ $question->type === 'checkbox' ? 'checkbox' : 'radio' }}" name="questions[{{ $question->id }}]{{ $question->type === 'checkbox' ? '[]' : '' }}" value="{{ $option }}" @checked(in_array($option, (array) old('questions.'.$question->id, []), true)) @required($question->is_required && $question->type !== 'checkbox')><span>{{ $option }}</span></label>
-                                        @endforeach
-                                    </div>
-                                </fieldset>
-                            @endif
-                        </div>
-                    @endforeach
-
-                    <label>A note for {{ $event->celebrant_name }}
-                        <textarea name="message" rows="4" maxlength="2000">{{ old('message') }}</textarea>
-                    </label>
-
-                    <label class="consent"><input type="checkbox" name="email_consent" value="1" @checked(old('email_consent')) required><span>I agree to receive invitation updates and event reminders by email. I can unsubscribe at any time.</span></label>
-                    <button class="button button-dark" type="submit">Send my RSVP</button>
-                </form>
-            </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div><span>{{ $event->celebrant_name }}</span><strong>{{ $event->event_at->timezone($event->timezone)->format('d.m.Y') }}</strong></div>
-        <p>Made for one unforgettable night. <a href="{{ route('admin.login') }}">Host login</a></p>
-    </footer>
-</body>
-</html>
+<body data-rsvp-feedback="{{ session('rsvp_success') || $errors->any() ? 'true' : 'false' }}" class="m-0 bg-cream font-body text-base text-burgundy leading-[1.7]">
+<a class="skip" href="#invitation">Skip opening animation</a>
+<section class="entrance" id="entrance" aria-labelledby="entrance-title">
+<div class="entrance-frame"><p class="eyebrow">A LITTLE MYSTERY. A LOT OF GLAMOUR.</p><h1 id="entrance-title">YOU ARE <em>INVITED</em></h1><p class="entrance-sub font-body">An unforgettable celebration awaits...</p>
+<button class="envelope" id="open-envelope" aria-label="Open your birthday invitation"><span class="envelope-paper">Save the date<br><strong>{{ $eventDate->format('d · m · y') }}</strong></span><span class="envelope-pocket"></span><span class="envelope-flap"></span><span class="seal"><svg class="seal-crest" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="wax-gold" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#e5c18a"/><stop offset=".2" stop-color="#9d6636"/><stop offset=".43" stop-color="#3c2110"/><stop offset=".7" stop-color="#b9854b"/><stop offset="1" stop-color="#4b2b19"/></linearGradient>
+<radialGradient id="wax-center" cx=".38" cy=".28" r=".8"><stop stop-color="#6e4728"/><stop offset=".58" stop-color="#382010"/><stop offset="1" stop-color="#160b08"/></radialGradient>
+<linearGradient id="crest-gold" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#f2d5a0"/><stop offset=".5" stop-color="#a8723b"/><stop offset="1" stop-color="#d7a96e"/></linearGradient>
+<filter id="seal-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1" dy="5" stdDeviation="3" flood-color="#000" flood-opacity=".85"/></filter>
+<g id="laurel-branch" fill="url(#crest-gold)" stroke="#4b2a17" stroke-width=".4">
+<path d="M58 96 Q20 85 28 42" fill="none" stroke="#c38c55" stroke-width="1.7"/>
+<path d="M29 54 Q15 47 22 37 Q29 42 29 54 M27 62 Q13 57 17 47 Q26 51 27 62 M28 71 Q13 68 15 58 Q25 60 28 71 M32 79 Q17 79 18 69 Q27 70 32 79 M39 87 Q24 91 23 81 Q33 79 39 87 M49 93 Q37 101 32 92 Q40 86 49 93"/>
+<path d="M28 53 Q27 40 37 38 Q37 47 28 53 M27 63 Q29 50 38 50 Q37 59 27 63 M29 72 Q33 60 42 62 Q39 70 29 72 M33 80 Q40 69 48 73 Q43 81 33 80 M40 88 Q48 78 55 84 Q49 91 40 88"/>
+</g>
+</defs>
+<g filter="url(#seal-shadow)"><path d="M60 5 C90 3 114 29 113 59 C117 91 91 114 60 114 C27 116 6 92 6 61 C3 30 28 7 60 5Z" fill="url(#wax-gold)" stroke="#2d170e" stroke-width="2"/>
+<circle cx="60" cy="60" r="48" fill="none" stroke="#e9bf83" stroke-width="1.2" opacity=".7"/>
+<circle cx="60" cy="60" r="43" fill="none" stroke="#2a160d" stroke-width="3"/>
+<circle cx="60" cy="60" r="40" fill="url(#wax-center)" stroke="#a67643" stroke-width="1.5"/>
+<circle cx="60" cy="60" r="37" fill="none" stroke="#d7a66b" stroke-width=".7" opacity=".65"/>
+<use href="#laurel-branch"/><use href="#laurel-branch" transform="translate(120 0) scale(-1 1)"/>
+<path d="M60 43 Q62 55 76 60 Q62 64 60 77 Q57 64 44 60 Q57 56 60 43Z" fill="url(#crest-gold)" stroke="#4c2914" stroke-width=".7"/>
+<path d="M43 99 Q60 89 77 99" fill="none" stroke="#bd874f" stroke-width="1"/></g>
+</svg></span></button>
+<p class="opening-hint">Click the envelope to open your invitation.</p><div class="entrance-glitter" aria-hidden="true"></div><p class="eyebrow small">{{ strtoupper($eventDate->format('F d, Y')) }} · DISCO GLAMOUR</p></div></section>
+<main id="invitation" tabindex="-1">
+<section class="hero relative isolate overflow-hidden text-center">
+<div class="hero-side" aria-hidden="true"><span>LET'S MAKE</span><span>MEMORIES</span></div>
+<div class="hero-art disco disco-left" aria-hidden="true"></div><div class="hero-art disco disco-right" aria-hidden="true"></div>
+<article class="invitation-card reveal">
+<svg class="card-ornament ornament-top" viewBox="0 0 300 36" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1"><path d="M8 26 Q65 26 88 19 Q114 4 135 18 L150 6 L165 18 Q186 4 212 19 Q235 26 292 26"/><path d="M35 30 Q91 30 112 20 Q127 12 137 25 L150 18 L163 25 Q173 12 188 20 Q209 30 265 30"/><path d="M150 6 V0 M143 10 L138 5 M157 10 L162 5"/></g><path d="M150 22 L154 28 L150 34 L146 28Z" fill="currentColor"/></svg>
+<p class="eyebrow">YOU ARE INVITED TO</p>
+<h2 class="celebrant">{{ $event->celebrant_name }}’s</h2>
+<div class="milestone-heading flex items-center justify-center">
+<div class="age">{{ $event->age }}<sup>{{ $event->age ? (($event->age % 100 >= 11 && $event->age % 100 <= 13) ? 'th' : ([1 => 'st', 2 => 'nd', 3 => 'rd'][$event->age % 10] ?? 'th')) : '' }}</sup></div>
+<p class="birthday-title">Birthday<br><em>Celebration</em></p>
+</div>
+<div class="date-line"><span>{{ strtoupper($eventDate->format('F')) }}</span><strong>{{ $eventDate->format('d') }}</strong><span>{{ $eventDate->format('Y') }}</span></div>
+<p class="hero-venue">{{ $event->venue_name }} · {{ $event->venue_address }}</p>
+<p class="eyebrow hero-edition">{{ $event->title }}</p>
+<svg class="card-ornament ornament-bottom" viewBox="0 0 300 36" aria-hidden="true"><path d="M12 12 Q78 12 112 24 Q132 33 150 20 Q168 33 188 24 Q222 12 288 12 M95 12 Q130 9 150 20 Q170 9 205 12" fill="none" stroke="currentColor"/><path d="M150 8 L155 15 L150 22 L145 15Z" fill="currentColor"/></svg>
+<div class="card-glitter" aria-hidden="true"></div>
+</article>
+@if($event->hero_image)
+<figure class="celebrant-portrait"><div><img src="{{ asset('storage/'.$event->hero_image) }}" alt="{{ $event->hero_image_alt ?: $event->celebrant_name }}" style="object-position: {{ $event->portrait_x }}% {{ $event->portrait_y }}%; transform: scale({{ $event->portrait_scale }});"></div></figure>
+@endif
+<div class="hero-caption"><span class="script">{{ $event->headline ?: "You're on the list." }}</span><p>{{ $event->description }}</p><a class="button inline-block font-semibold no-underline cursor-pointer" href="#rsvp">CONFIRM YOUR ATTENDANCE</a></div>
+</section>
+<section class="countdown-section reveal" aria-labelledby="countdown-title">
+<div class="countdown-stage grid grid-cols-1 tablet:grid-cols-2 items-center gap-12">
+<div class="countdown-heading"><p class="eyebrow">THE ANTICIPATION IS HALF THE FUN</p><h2 id="countdown-title">Counting down to<br><em>the celebration.</em></h2><p class="script">Almost time to steal the spotlight.</p><div class="countdown-stars" aria-hidden="true">✦ <span>✧</span> ✦</div></div>
+<div class="countdown-marquee"><p class="eyebrow">NEXT STOP: THE DANCE FLOOR</p><div id="countdown" class="countdown flex justify-center" data-target="{{ $eventDate->toIso8601String() }}" data-timezone="{{ $event->timezone }}"><div><strong id="days">—</strong><span>DAYS</span></div><div data-clock><strong id="hours">—</strong><span>HOURS</span></div><div data-clock><strong id="minutes">—</strong><span>MINUTES</span></div><div data-clock><strong id="seconds">—</strong><span>SECONDS</span></div></div><p id="countdown-note" class="muted">{{ $eventDate->format('F j, Y · g:i A') }} · {{ $event->timezone }}</p></div>
+</div>
+<div class="party-ribbon" aria-hidden="true"><div><span>MUSIC &nbsp; ✦ &nbsp; MEMORIES &nbsp; ✦ &nbsp; A LITTLE DRAMA &nbsp; ✦ &nbsp; A LOT OF GLAMOUR &nbsp; ✦ &nbsp; </span><span>MUSIC &nbsp; ✦ &nbsp; MEMORIES &nbsp; ✦ &nbsp; A LITTLE DRAMA &nbsp; ✦ &nbsp; A LOT OF GLAMOUR &nbsp; ✦ &nbsp; </span></div></div>
+</section>
+<section class="details-section section-pad reveal grid grid-cols-1 tablet:grid-cols-2 items-center gap-8 tablet:gap-16" aria-labelledby="details-title">
+<div class="details-heading"><p class="eyebrow">SAVE THE DATE</p><h2 id="details-title">Meet us under<br>the <em>disco lights.</em></h2><p class="script">This is your moment.</p><span class="big-sparkle" aria-hidden="true">✧</span></div>
+<div class="event-ticket relative min-w-0"><div class="ticket-header flex items-center justify-between gap-4"><span>YOUR NIGHT TO REMEMBER</span><span aria-hidden="true">✦</span></div><dl class="event-details"><div><dt>THE DATE</dt><dd>{{ $eventDate->format('F d, Y') }}</dd></div><div><dt>THE TIME</dt><dd>{{ $eventDate->format('g:i A') }} · {{ $event->timezone }}</dd></div>@if($event->rsvp_deadline)<div><dt>REPLY BY</dt><dd>{{ $event->rsvp_deadline->copy()->timezone($event->timezone)->format('F j, Y') }}</dd></div>@endif<div><dt>THE PLACE</dt><dd>{{ $event->venue_name }}<small>{{ $event->venue_address }}</small></dd></div>@if($event->maps_url && preg_match('~^https?://~i', $event->maps_url))<div><dt>FIND US</dt><dd><a href="{{ $event->maps_url }}" target="_blank" rel="noopener noreferrer">View venue location</a></dd></div>@endif</dl><div class="ticket-footer flex items-center justify-between gap-4"><span class="ticket-barcode" aria-hidden="true"></span><span>LET'S MAKE MEMORIES</span></div></div>
+</section>
+<section id="program" class="program-section section-pad relative overflow-hidden" aria-labelledby="program-title">
+<header class="program-heading reveal text-center">
+<p class="eyebrow">{{ strtoupper($event->celebrant_name) }} · THE BIRTHDAY CELEBRATION</p>
+<h2 id="program-title">The evening’s <em>set list.</em></h2>
+<p class="script">One unforgettable night.</p>
+<p class="program-intro">{{ $eventDate->format('F d, Y') }} · All times {{ $event->timezone }}</p>
+</header>
+<ol class="program-timeline relative mx-auto list-none p-0">
+@foreach($event->programItems as $item)
+<li class="program-item reveal relative">
+<details class="program-segment" @if($loop->first) open @endif>
+<summary class="program-summary flex items-center gap-4 cursor-pointer">
+<span class="program-time shrink-0">{{ $item->time_label }}</span>
+<span class="program-segment-title font-display">{{ $item->title }}</span><span class="program-toggle ml-auto shrink-0" aria-hidden="true">+</span>
+</summary>
+<div class="program-content"><p>{{ $item->description }}</p></div>
+</details></li>
+@endforeach
+</ol>
+</section>
+<section class="attire section-pad reveal"><span class="eyebrow">DRESS TO IMPRESS</span><h2>{{ $event->dress_code_title }}</h2><p>{{ $event->dress_code_body }}</p><div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="script">Bring your sparkle.</span></section>
+<section class="rsvp-section section-pad reveal grid grid-cols-1 tablet:grid-cols-[.9fr_1.1fr] gap-8 tablet:gap-20" id="rsvp" aria-labelledby="rsvp-title"><div class="rsvp-intro"><p class="eyebrow">SAVE YOUR SPOT ON THE DANCE FLOOR</p><h2 id="rsvp-title">Will you<br><em>join us?</em></h2><span class="script">We hope it's a yes.</span><p>{{ $guest ? 'This invitation was prepared for '.$guest->full_name.'.' : 'Confirm your attendance below. Submit again with the same email to update your RSVP.' }}</p></div>
+@include('invitation.rsvp')
+</section>
+<footer><span class="script">See you under the disco ball.</span><p>{{ strtoupper($eventDate->format('F d, Y')) }} · A NIGHT TO REMEMBER</p><p><a href="{{ route('admin.login') }}">Host login</a></p></footer>
+</main>
+<noscript><style>.entrance{display:none}.reveal{opacity:1;transform:none}</style><p class="noscript-notice">JavaScript enhances animations and the countdown. You can still submit your RSVP using this form.</p></noscript>
+</body></html>

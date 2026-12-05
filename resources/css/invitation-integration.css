@@ -1,0 +1,43 @@
+/* This entry is loaded only by the public invitation; the admin retains app.css. */
+html { overflow-x: clip; }
+body { min-width: 320px; }
+main, section, .rsvp-card { min-width: 0; }
+/* A missing JavaScript bundle must never hide the invitation or its form. */
+html:not(.js) .entrance { display: none; }
+html:not(.js) .reveal { opacity: 1; transform: none; }
+[hidden] { display: none !important; }
+.hero-venue, .celebrant, .program-segment-title { overflow-wrap: anywhere; }
+.hero-edition { line-height: 1.7; }
+.rsvp-card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9b66d66; background: #f6f0e6; color: #720d19; }
+.rsvp-card form { padding: 0; border: 0; box-shadow: none; background: transparent; }
+.rsvp-card label { display: block; margin-bottom: 1.25rem; font-size: 1rem; }
+.rsvp-card input:not([type=radio]):not([type=checkbox]), .rsvp-card textarea, .rsvp-card select {
+    display: block; width: 100%; max-width: 100%; margin-top: .5rem; padding: .85rem;
+    border: 1px solid #720d1955; border-radius: 0; background: #fffcf8; color: #32101a; font: inherit;
+}
+.rsvp-card textarea { resize: vertical; min-height: 7rem; }
+.rsvp-card select { appearance: auto; }
+.rsvp-card fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
+.rsvp-card legend { margin-bottom: .75rem; font-weight: 600; font-size: 1rem; }
+.rsvp-card .attendance-options label, .rsvp-card .stacked-options label, .rsvp-card .consent {
+    display: flex; align-items: flex-start; gap: .7rem; font-size: 1rem;
+}
+.rsvp-card input[type=radio], .rsvp-card input[type=checkbox] { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin-top: .25rem; accent-color: #720d19; }
+.rsvp-card .button { width: 100%; min-height: 3.25rem; font-size: 1rem; }
+.rsvp-card .button:disabled { opacity: .65; cursor: wait; }
+.form-notice { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid currentColor; font-size: 1rem; overflow-wrap: anywhere; }
+.form-notice.success { color: #24533b; background: #edf5ed; }
+.form-notice.error { color: #831e2d; background: #fff2ef; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.celebrant-portrait { position: relative; max-width: 15rem; margin: 2.5rem auto 0; border: 1px solid #d9b66d; padding: .5rem; }
+.celebrant-portrait > div { overflow: hidden; aspect-ratio: 4 / 5; }
+.celebrant-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.program-content p { white-space: pre-line; }
+.rsvp-card :focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--host-secondary, #9b6630); outline-offset: 3px; }
+.rsvp-card .button { border-color: var(--host-accent, #d9b66d); }
+.attire .swatches i:last-child { background: var(--host-secondary, #da4d82); }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+}
