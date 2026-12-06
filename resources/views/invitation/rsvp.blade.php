@@ -17,58 +17,18 @@
 
                     <div class="field-grid">
                         <label>Full name <input type="text" maxlength="150" name="full_name" value="{{ old('full_name', $guest?->full_name) }}" required autocomplete="name"></label>
-                        <label>Email <input type="email" maxlength="190" name="email" value="{{ old('email', $guest?->email) }}" required autocomplete="email"></label>
+                        <label>Cellphone number <input type="tel" maxlength="30" name="cellphone_number" value="{{ old('cellphone_number', $guest?->rsvp?->cellphone_number) }}" required autocomplete="tel" inputmode="tel" placeholder="e.g. +63 912 345 6789"></label>
+                        <label class="field-wide">Email <input type="email" maxlength="190" name="email" value="{{ old('email', $guest?->email) }}" required autocomplete="email"></label>
                     </div>
 
                     <fieldset class="choice-field">
-                        <legend>Can you join us?</legend>
+                        <legend>Will you attend the birthday celebration?</legend>
                         <div class="attendance-options">
-                            @foreach(['attending' => 'Absolutely', 'maybe' => 'Not sure yet', 'declined' => 'Celebrating from afar'] as $value => $label)
-                                <label><input type="radio" name="attendance" value="{{ $value }}" @checked(old('attendance') === $value) required><span>{{ $label }}</span></label>
+                            @foreach(['attending' => 'Yes, I can attend', 'declined' => 'No, I cannot attend'] as $value => $label)
+                                <label><input type="radio" name="attendance" value="{{ $value }}" @checked(old('attendance', $guest?->rsvp?->attendance) === $value) required><span>{{ $label }}</span></label>
                             @endforeach
                         </div>
                     </fieldset>
-
-                    <label>Number attending
-                        <select name="guest_count" required>
-                            @foreach(range(1, 10) as $count)<option value="{{ $count }}" @selected((int) old('guest_count', 1) === $count)>{{ $count }}</option>@endforeach
-                        </select>
-                    </label>
-
-                    @foreach($event->questions as $question)
-                        <div class="dynamic-question">
-                            @if($question->type === 'textarea')
-                                <label>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif
-                                    <textarea name="questions[{{ $question->id }}]" rows="4" @required($question->is_required)>{{ old('questions.'.$question->id) }}</textarea>
-                                </label>
-                            @elseif($question->type === 'text')
-                                <label>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif
-                                    <input type="text" name="questions[{{ $question->id }}]" value="{{ old('questions.'.$question->id) }}" @required($question->is_required)>
-                                </label>
-                            @elseif($question->type === 'select')
-                                <label>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif
-                                    <select name="questions[{{ $question->id }}]" @required($question->is_required)>
-                                        <option value="">Choose one</option>
-                                        @foreach($question->options ?? [] as $option)<option @selected(old('questions.'.$question->id) === $option)>{{ $option }}</option>@endforeach
-                                    </select>
-                                </label>
-                            @else
-                                <fieldset class="choice-field"><legend>{{ $question->prompt }} @if($question->is_required)<span>*</span>@endif</legend>
-                                    <div class="stacked-options">
-                                        @foreach($question->options ?? [] as $option)
-                                            <label><input type="{{ $question->type === 'checkbox' ? 'checkbox' : 'radio' }}" name="questions[{{ $question->id }}]{{ $question->type === 'checkbox' ? '[]' : '' }}" value="{{ $option }}" @checked(in_array($option, (array) old('questions.'.$question->id, []), true)) @required($question->is_required && $question->type !== 'checkbox')><span>{{ $option }}</span></label>
-                                        @endforeach
-                                    </div>
-                                </fieldset>
-                            @endif
-                        </div>
-                    @endforeach
-
-                    <label>A note for {{ $event->celebrant_name }}
-                        <textarea name="message" rows="4" maxlength="2000">{{ old('message') }}</textarea>
-                    </label>
-
-                    <label class="consent"><input type="checkbox" name="email_consent" value="1" @checked(old('email_consent')) required><span>I agree to receive invitation updates and event reminders by email. I can unsubscribe at any time.</span></label>
                     <button class="button button-dark" type="submit">Send my RSVP</button>
                 </form>
 </div>

@@ -4,7 +4,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 
 /* Lace edging and entrance sparkles */
-.attire:before{content:'';@apply absolute;inset:0 0 auto;height:12px;background:radial-gradient(circle at 6px 0,transparent 5px,#c7c9ce77 6px,transparent 7px) 0 0/14px 12px repeat-x;pointer-events:none}.entrance-stars{animation:twinkle 3s ease-in-out infinite}
+.entrance-stars{animation:twinkle 3s ease-in-out infinite}
 
 
 /* Persisted RSVP confirmation uses the existing thank-you scene styling. */

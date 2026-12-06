@@ -5,7 +5,6 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\GuestController;
 use App\Http\Controllers\Admin\ProgramController;
-use App\Http\Controllers\Admin\QuestionController;
 use App\Http\Controllers\Admin\ReminderController;
 use App\Http\Controllers\Admin\RsvpController;
 use App\Http\Controllers\InvitationController;
@@ -33,10 +32,6 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function (): v
     Route::post('/events/{event}/program', [ProgramController::class, 'store'])->name('program.store');
     Route::put('/program/{program}', [ProgramController::class, 'update'])->name('program.update');
     Route::delete('/program/{program}', [ProgramController::class, 'destroy'])->name('program.destroy');
-
-    Route::post('/events/{event}/questions', [QuestionController::class, 'store'])->name('questions.store');
-    Route::put('/questions/{question}', [QuestionController::class, 'update'])->name('questions.update');
-    Route::delete('/questions/{question}', [QuestionController::class, 'destroy'])->name('questions.destroy');
 
     Route::post('/events/{event}/guests', [GuestController::class, 'store'])->name('guests.store');
     Route::put('/guests/{guest}', [GuestController::class, 'update'])->name('guests.update');

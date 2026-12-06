@@ -5,12 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\Guest;
 use App\Models\Rsvp;
-use App\Models\RsvpAnswer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -18,15 +16,14 @@ class InvitationController extends Controller
 {
     public function index(Request $request): View
     {
-        $event = Event::query()
-            ->with(['programItems', 'questions' => fn ($query) => $query->where('is_active', true)])
-            ->firstOrFail();
+        $event = Event::query()->with('programItems')->firstOrFail();
 
         abort_unless($event->is_published || Auth::check(), 404);
 
         $guest = null;
         if ($request->filled('invite')) {
             $guest = Guest::query()
+                ->with('rsvp')
                 ->where('event_id', $event->id)
                 ->where('token', $request->string('invite'))
                 ->first();
@@ -45,35 +42,17 @@ class InvitationController extends Controller
 
         $validated = $request->validate([
             'full_name' => ['required', 'string', 'max:150'],
+            'cellphone_number' => ['required', 'string', 'max:30', 'regex:/^[0-9+().\-\s]{7,30}$/'],
             'email' => ['required', 'email:rfc', 'max:190'],
-            'attendance' => ['required', Rule::in(['attending', 'maybe', 'declined'])],
-            'guest_count' => ['required', 'integer', 'min:1', 'max:10'],
-            'message' => ['nullable', 'string', 'max:2000'],
-            'email_consent' => ['accepted'],
+            'attendance' => ['required', Rule::in(['attending', 'declined'])],
             'invite_token' => ['nullable', 'string', 'max:64'],
             'website' => ['nullable', 'size:0'],
+        ], [
+            'cellphone_number.regex' => 'Please enter a valid cellphone number.',
+            'attendance.required' => 'Please confirm whether you can attend.',
         ]);
 
-        $questions = $event->questions()->where('is_active', true)->get();
-        $questionRules = [];
-
-        foreach ($questions as $question) {
-            $key = "questions.{$question->id}";
-            $required = $question->is_required ? 'required' : 'nullable';
-
-            if ($question->type === 'checkbox') {
-                $questionRules[$key] = [$required, 'array', $question->is_required ? 'min:1' : 'max:20'];
-                $questionRules[$key.'.*'] = ['string', Rule::in($question->options ?? [])];
-            } elseif (in_array($question->type, ['select', 'radio'], true)) {
-                $questionRules[$key] = [$required, 'string', Rule::in($question->options ?? [])];
-            } else {
-                $questionRules[$key] = [$required, 'string', 'max:2000'];
-            }
-        }
-
-        $answers = Validator::make($request->all(), $questionRules)->validate()['questions'] ?? [];
-
-        DB::transaction(function () use ($event, $request, $validated, $answers): void {
+        DB::transaction(function () use ($event, $validated): void {
             $guest = null;
             if (! empty($validated['invite_token'])) {
                 $guest = Guest::query()
@@ -94,31 +73,11 @@ class InvitationController extends Controller
                 ['event_id' => $event->id, 'guest_id' => $guest->id],
                 [
                     'full_name' => $validated['full_name'],
+                    'cellphone_number' => $validated['cellphone_number'],
                     'email' => $email,
                     'attendance' => $validated['attendance'],
-                    'guest_count' => $validated['guest_count'],
-                    'message' => $validated['message'] ?? null,
-                    'email_consent' => true,
-                    'submission_fingerprint' => hash_hmac(
-                        'sha256',
-                        ($request->ip() ?? 'unknown').'|'.substr((string) $request->userAgent(), 0, 255),
-                        (string) config('app.key'),
-                    ),
                 ],
             );
-
-            $rsvp->answers()->delete();
-            foreach ($answers as $questionId => $answer) {
-                if ($answer === null || $answer === '' || $answer === []) {
-                    continue;
-                }
-
-                RsvpAnswer::query()->create([
-                    'rsvp_id' => $rsvp->id,
-                    'rsvp_question_id' => $questionId,
-                    'answer' => is_array($answer) ? array_values($answer) : [$answer],
-                ]);
-            }
         });
 
         return redirect()->route('invitation', array_filter(['invite' => $validated['invite_token'] ?? null]))

@@ -14,16 +14,14 @@ class DashboardController extends Controller
         $event = Event::query()->firstOrFail();
         $event->load([
             'programItems',
-            'questions',
             'guests' => fn ($query) => $query->with('rsvp')->latest(),
-            'rsvps' => fn ($query) => $query->with(['guest', 'answers.question'])->latest(),
+            'rsvps' => fn ($query) => $query->latest(),
             'reminderRules',
         ]);
 
         $stats = [
             'invited' => $event->guests->count(),
-            'attending' => $event->rsvps->where('attendance', 'attending')->sum('guest_count'),
-            'maybe' => $event->rsvps->where('attendance', 'maybe')->count(),
+            'attending' => $event->rsvps->where('attendance', 'attending')->count(),
             'declined' => $event->rsvps->where('attendance', 'declined')->count(),
         ];
 

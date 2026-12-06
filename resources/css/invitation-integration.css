@@ -12,6 +12,8 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .entrance::-webkit-scrollbar { display: none; }
 .rsvp-card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9b66d66; background: #f6f0e6; color: #720d19; }
 .rsvp-card form { padding: 0; border: 0; box-shadow: none; background: transparent; }
+.rsvp-card .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
+.rsvp-card .field-grid .field-wide { grid-column: 1 / -1; }
 .rsvp-card label { display: block; margin-bottom: 1.25rem; font-size: 1rem; }
 .rsvp-card input:not([type=radio]):not([type=checkbox]), .rsvp-card textarea, .rsvp-card select {
     display: block; width: 100%; max-width: 100%; margin-top: .5rem; padding: .85rem;
@@ -21,6 +23,7 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .rsvp-card select { appearance: auto; }
 .rsvp-card fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
 .rsvp-card legend { margin-bottom: .75rem; font-weight: 600; font-size: 1rem; }
+.rsvp-card .attendance-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
 .rsvp-card .attendance-options label, .rsvp-card .stacked-options label, .rsvp-card .consent {
     display: flex; align-items: flex-start; gap: .7rem; font-size: 1rem;
 }
@@ -37,7 +40,10 @@ html:not(.js) .reveal { opacity: 1; transform: none; }
 .program-content p { white-space: pre-line; }
 .rsvp-card :focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--host-secondary, #9b6630); outline-offset: 3px; }
 .rsvp-card .button { border-color: var(--host-accent, #d9b66d); }
-.attire .swatches i:last-child { background: var(--host-secondary, #da4d82); }
+@media (max-width: 40rem) {
+    .rsvp-card .field-grid, .rsvp-card .attendance-options { grid-template-columns: 1fr; }
+    .rsvp-card .field-grid .field-wide { grid-column: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
