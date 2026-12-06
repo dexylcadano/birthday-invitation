@@ -10,11 +10,6 @@ class Rsvp extends Model
 {
     protected $guarded = [];
 
-    protected function casts(): array
-    {
-        return ['email_consent' => 'boolean'];
-    }
-
     public function event(): BelongsTo
     {
         return $this->belongsTo(Event::class);

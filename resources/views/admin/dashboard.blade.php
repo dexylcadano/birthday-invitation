@@ -20,7 +20,6 @@
             <a href="#overview">Overview</a>
             <a href="#invitation-settings">Invitation</a>
             <a href="#program-manager">Program</a>
-            <a href="#question-manager">Questions</a>
             <a href="#guest-manager">Guest list</a>
             <a href="#rsvp-manager">RSVPs</a>
             <a href="#reminder-manager">Reminders</a>
@@ -38,7 +37,6 @@
                 <div class="stat-grid">
                     <article><span>On guest list</span><strong>{{ $stats['invited'] }}</strong></article>
                     <article><span>Seats attending</span><strong>{{ $stats['attending'] }}</strong></article>
-                    <article><span>Maybe</span><strong>{{ $stats['maybe'] }}</strong></article>
                     <article><span>Declined</span><strong>{{ $stats['declined'] }}</strong></article>
                 </div>
             </section>
@@ -51,7 +49,6 @@
                         <label>Invitation title *<input name="title" value="{{ old('title', $event->title) }}" required></label>
                         <label>Celebrant name *<input name="celebrant_name" value="{{ old('celebrant_name', $event->celebrant_name) }}" required></label>
                         <label>Age<input type="number" name="age" value="{{ old('age', $event->age) }}" min="1" max="150"></label>
-                        <label>Small headline *<input name="eyebrow" value="{{ old('eyebrow', $event->eyebrow) }}" required></label>
                         <label>Hero headline *<input name="headline" value="{{ old('headline', $event->headline) }}" required></label>
                         <label>Timezone *<input name="timezone" value="{{ old('timezone', $event->timezone) }}" required></label>
                     </div>
@@ -63,11 +60,7 @@
                         <label>Map URL<input type="url" name="maps_url" value="{{ old('maps_url', $event->maps_url) }}"></label>
                     </div>
                     <label>Venue address *<textarea name="venue_address" rows="2" required>{{ old('venue_address', $event->venue_address) }}</textarea></label>
-                    <div class="admin-grid two">
-                        <label>Dress code title *<input name="dress_code_title" value="{{ old('dress_code_title', $event->dress_code_title) }}" required></label>
-                        <label>Photo description<input name="hero_image_alt" value="{{ old('hero_image_alt', $event->hero_image_alt) }}"></label>
-                    </div>
-                    <label>Dress code guidance<textarea name="dress_code_body" rows="3">{{ old('dress_code_body', $event->dress_code_body) }}</textarea></label>
+                    <label>Photo description<input name="hero_image_alt" value="{{ old('hero_image_alt', $event->hero_image_alt) }}"></label>
 
                     <div class="image-editor">
                         <div class="admin-portrait-preview" data-admin-portrait-preview>
@@ -90,10 +83,14 @@
                             <label>Electric accent<input type="color" name="secondary_color" value="{{ old('secondary_color', $event->secondary_color) }}" data-theme-color></label>
                             <small data-color-contrast-status aria-live="polite"></small>
                         </div>
-                        <label>Email subject *<input name="invitation_subject" value="{{ old('invitation_subject', $event->invitation_subject) }}" required></label>
-                        <label class="check-control"><input type="checkbox" name="is_published" value="1" @checked($event->is_published)><span>Public invitation is live</span></label>
                     </div>
-                    <label>Invitation email message<textarea name="invitation_message" rows="4">{{ old('invitation_message', $event->invitation_message) }}</textarea></label>
+                    <fieldset class="email-settings">
+                        <legend>Invitation email</legend>
+                        <p>These fields control the initial email sent to guests and do not replace the invitation-page content above.</p>
+                        <label>Email subject *<input name="invitation_subject" value="{{ old('invitation_subject', $event->invitation_subject) }}" required></label>
+                        <label>Invitation email message<textarea name="invitation_message" rows="4">{{ old('invitation_message', $event->invitation_message) }}</textarea></label>
+                    </fieldset>
+                    <label class="check-control"><input type="checkbox" name="is_published" value="1" @checked($event->is_published)><span>Public invitation is live</span></label>
                     <button class="admin-button primary" type="submit">Save invitation</button>
                 </form>
             </section>
@@ -123,30 +120,6 @@
                 </details>
             </section>
 
-            <section class="admin-section" id="question-manager">
-                <div class="admin-section-heading"><div><p class="eyebrow">RSVP form</p><h2>Custom questions</h2></div></div>
-                <div class="manager-list">
-                    @foreach($event->questions as $question)
-                        <article class="manager-card">
-                            <form class="admin-form compact" action="{{ route('admin.questions.update', $question) }}" method="post">@csrf @method('put')
-                                <div class="admin-grid two"><label>Question<input name="prompt" value="{{ $question->prompt }}" required></label><label>Type<select name="type">@foreach(['text','textarea','select','radio','checkbox'] as $type)<option @selected($question->type === $type)>{{ $type }}</option>@endforeach</select></label></div>
-                                <label>Options, one per line<textarea name="options_text" rows="3">{{ implode("\n", $question->options ?? []) }}</textarea></label>
-                                <div class="inline-controls"><label>Order <input type="number" name="sort_order" value="{{ $question->sort_order }}" min="0"></label><label class="check-control"><input type="checkbox" name="is_required" value="1" @checked($question->is_required)><span>Required</span></label><label class="check-control"><input type="checkbox" name="is_active" value="1" @checked($question->is_active)><span>Active</span></label><button class="admin-button" type="submit">Update</button></div>
-                            </form>
-                            <form action="{{ route('admin.questions.destroy', $question) }}" method="post">@csrf @method('delete')<button class="admin-button danger" type="submit" data-confirm="Remove this question and its saved answers?">Remove</button></form>
-                        </article>
-                    @endforeach
-                </div>
-                <details class="create-panel"><summary>Add a question</summary>
-                    <form class="admin-form" action="{{ route('admin.questions.store', $event) }}" method="post">@csrf
-                        <div class="admin-grid two"><label>Question<input name="prompt" required></label><label>Type<select name="type"><option>text</option><option>textarea</option><option>select</option><option>radio</option><option>checkbox</option></select></label></div>
-                        <label>Options, one per line<textarea name="options_text" rows="3"></textarea></label>
-                        <div class="inline-controls"><label>Order <input type="number" name="sort_order" value="40" min="0"></label><label class="check-control"><input type="checkbox" name="is_required" value="1"><span>Required</span></label><label class="check-control"><input type="checkbox" name="is_active" value="1" checked><span>Active</span></label></div>
-                        <button class="admin-button primary" type="submit">Add question</button>
-                    </form>
-                </details>
-            </section>
-
             <section class="admin-section" id="guest-manager">
                 <div class="admin-section-heading"><div><p class="eyebrow">Guest list</p><h2>Invitations and recipients</h2></div><form action="{{ route('admin.guests.send-pending', $event) }}" method="post">@csrf<button class="admin-button primary" type="submit">Send pending invitations</button></form></div>
                 <div class="table-wrap"><table class="admin-table"><thead><tr><th>Guest</th><th>Email</th><th>RSVP</th><th>Invitation</th><th>Actions</th></tr></thead><tbody>
@@ -172,10 +145,8 @@
                     @forelse($event->rsvps as $rsvp)
                         <article class="response-card">
                             <div><span class="status-pill {{ $rsvp->attendance === 'attending' ? 'live' : '' }}">{{ $rsvp->attendance }}</span><time>{{ $rsvp->created_at->format('M j, g:i A') }}</time></div>
-                            <h3>{{ $rsvp->full_name }}</h3><p>{{ $rsvp->email }} · Party of {{ $rsvp->guest_count }}</p>
-                            @if($rsvp->message)<blockquote>{{ $rsvp->message }}</blockquote>@endif
-                            @if($rsvp->answers->isNotEmpty())<dl>@foreach($rsvp->answers as $answer)<div><dt>{{ $answer->question?->prompt }}</dt><dd>{{ implode(', ', $answer->answer ?? []) }}</dd></div>@endforeach</dl>@endif
-                            <form class="inline-controls" action="{{ route('admin.rsvps.update', $rsvp) }}" method="post">@csrf @method('put')<select name="attendance"><option value="attending" @selected($rsvp->attendance === 'attending')>attending</option><option value="maybe" @selected($rsvp->attendance === 'maybe')>maybe</option><option value="declined" @selected($rsvp->attendance === 'declined')>declined</option></select><input type="number" name="guest_count" min="1" max="10" value="{{ $rsvp->guest_count }}"><input type="hidden" name="message" value="{{ $rsvp->message }}"><button class="admin-button" type="submit">Update</button></form>
+                            <h3>{{ $rsvp->full_name }}</h3><p>{{ $rsvp->cellphone_number ?: 'No cellphone recorded' }} · {{ $rsvp->email }}</p>
+                            <form class="inline-controls" action="{{ route('admin.rsvps.update', $rsvp) }}" method="post">@csrf @method('put')<select name="attendance"><option value="attending" @selected($rsvp->attendance === 'attending')>attending</option><option value="declined" @selected($rsvp->attendance === 'declined')>declined</option></select><button class="admin-button" type="submit">Update</button></form>
                             <form action="{{ route('admin.rsvps.destroy', $rsvp) }}" method="post">@csrf @method('delete')<button class="admin-button danger" type="submit" data-confirm="Remove this RSVP response?">Remove response</button></form>
                         </article>
                     @empty<p>No RSVP responses yet.</p>@endforelse
@@ -187,16 +158,18 @@
                 <div class="manager-list">
                     @foreach($event->reminderRules as $rule)
                         <article class="manager-card reminder-card">
-                            <form class="admin-form compact" action="{{ route('admin.reminders.update', $rule) }}" method="post">@csrf @method('put')
+                            <form class="admin-form compact" action="{{ route('admin.reminders.update', $rule, absolute: false) }}" method="post">
+                                @csrf
+                                @method('put')
                                 <div class="admin-grid four"><label>Name<input name="name" value="{{ $rule->name }}" required></label><label>Kind<select name="kind"><option value="weekly" @selected($rule->kind === 'weekly')>Weekly</option><option value="days_before" @selected($rule->kind === 'days_before')>Days before</option></select></label><label>Days before<input type="number" name="days_before" value="{{ $rule->days_before }}" min="0"></label><label>Weekday<select name="weekday">@foreach(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] as $number => $day)<option value="{{ $number }}" @selected($rule->weekday === $number)>{{ $day }}</option>@endforeach</select></label></div>
                                 <div class="admin-grid two"><label>Send time<input type="time" name="send_at" value="{{ substr($rule->send_at, 0, 5) }}" required></label><label>Subject<input name="subject" value="{{ $rule->subject }}" required></label></div><label>Message<textarea name="body" rows="3" required>{{ $rule->body }}</textarea></label>
                                 <div class="inline-controls"><label class="check-control"><input type="checkbox" name="is_active" value="1" @checked($rule->is_active)><span>Active</span></label><button class="admin-button" type="submit">Update rule</button></div>
                             </form>
-                            <form action="{{ route('admin.reminders.destroy', $rule) }}" method="post">@csrf @method('delete')<button class="admin-button danger" type="submit" data-confirm="Remove this reminder rule?">Remove</button></form>
+                            <form action="{{ route('admin.reminders.destroy', $rule, absolute: false) }}" method="post">@csrf @method('delete')<button class="admin-button danger" type="submit" data-confirm="Remove this reminder rule?">Remove</button></form>
                         </article>
                     @endforeach
                 </div>
-                <details class="create-panel"><summary>Add a reminder rule</summary><form class="admin-form" action="{{ route('admin.reminders.store', $event) }}" method="post">@csrf
+                <details class="create-panel"><summary>Add a reminder rule</summary><form class="admin-form" action="{{ route('admin.reminders.store', $event, absolute: false) }}" method="post">@csrf
                     <div class="admin-grid four"><label>Name<input name="name" required></label><label>Kind<select name="kind"><option value="days_before">Days before</option><option value="weekly">Weekly</option></select></label><label>Days before<input type="number" name="days_before" value="5" min="0"></label><label>Weekday<select name="weekday">@foreach(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] as $number => $day)<option value="{{ $number }}">{{ $day }}</option>@endforeach</select></label></div>
                     <div class="admin-grid two"><label>Send time<input type="time" name="send_at" value="09:00" required></label><label>Subject<input name="subject" required></label></div><label>Message<textarea name="body" rows="3" required></textarea></label><label class="check-control"><input type="checkbox" name="is_active" value="1" checked><span>Active</span></label><button class="admin-button primary" type="submit">Add reminder</button>
                 </form></details>

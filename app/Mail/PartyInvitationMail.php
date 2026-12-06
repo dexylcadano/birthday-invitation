@@ -6,6 +6,7 @@ use App\Models\EmailLog;
 use App\Models\Guest;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -18,11 +19,17 @@ class PartyInvitationMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: $this->guest->event->invitation_subject);
+        return new Envelope(
+            from: new Address(
+                (string) config('mail.from.address'),
+                $this->guest->event->celebrant_name."'s Birthday",
+            ),
+            subject: $this->guest->event->invitation_subject,
+        );
     }
 
     public function content(): Content
     {
-        return new Content(view: 'emails.invitation');
+        return new Content(view: 'emails.party-invitation');
     }
 }

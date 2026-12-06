@@ -7,6 +7,7 @@ use App\Models\Guest;
 use App\Models\ReminderRule;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -24,7 +25,13 @@ class ReminderMail extends Mailable
 
     public function envelope(): Envelope
     {
-        return new Envelope(subject: $this->rule->subject);
+        return new Envelope(
+            from: new Address(
+                (string) config('mail.from.address'),
+                $this->guest->event->celebrant_name."'s Birthday",
+            ),
+            subject: $this->rule->subject,
+        );
     }
 
     public function content(): Content

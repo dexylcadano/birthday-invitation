@@ -85,7 +85,6 @@
 @endforeach
 </ol>
 </section>
-<section class="attire section-pad reveal"><span class="eyebrow">DRESS TO IMPRESS</span><h2>{{ $event->dress_code_title }}</h2><p>{{ $event->dress_code_body }}</p><div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="script">Bring your sparkle.</span></section>
 <section class="rsvp-section section-pad reveal grid grid-cols-1 tablet:grid-cols-[.9fr_1.1fr] gap-8 tablet:gap-20" id="rsvp" aria-labelledby="rsvp-title"><div class="rsvp-intro"><p class="eyebrow">SAVE YOUR SPOT ON THE DANCE FLOOR</p><h2 id="rsvp-title">Will you<br><em>join us?</em></h2><span class="script">We hope it's a yes.</span><p>{{ $guest ? 'This invitation was prepared for '.$guest->full_name.'.' : 'Confirm your attendance below. Submit again with the same email to update your RSVP.' }}</p></div>
 @include('invitation.rsvp')
 </section>
