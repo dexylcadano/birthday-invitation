@@ -1,4 +1,5 @@
 import { enhanceDiscoBalls } from './invitation-disco';
+import { createMusicPlayer } from './invitation-music';
 import './invitation-effects';
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -7,13 +8,16 @@ const main = document.querySelector('#invitation');
 const openButton = document.querySelector('#open-envelope');
 const hasFeedback = document.body.dataset.rsvpFeedback === 'true';
 let opening = false;
+const music = createMusicPlayer();
 
 function revealInvitation(focus = true) {
+    main.hidden = false;
     document.querySelector('.hero').classList.add('hero-ready');
     entrance.classList.add('leaving');
     entrance.inert = true;
     main.inert = false;
-    document.body.style.overflow = '';
+    music.show();
+    document.documentElement.classList.remove('entrance-active');
     if (focus) main.focus({ preventScroll: true });
     setTimeout(() => { entrance.hidden = true; }, reduced.matches ? 0 : 1100);
 }
@@ -31,20 +35,22 @@ if (hasFeedback) {
         });
     }
 } else {
-    document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('entrance-active');
+    main.hidden = true;
     main.inert = true;
-    openButton.focus({ preventScroll: true });
 }
 
 openButton.addEventListener('click', () => {
     if (opening) return;
     opening = true;
+    music.play();
     openButton.classList.add('opening');
     openButton.setAttribute('aria-label', 'Opening your invitation');
     setTimeout(revealInvitation, reduced.matches ? 0 : 2100);
 });
 document.querySelector('.skip').addEventListener('click', () => {
     opening = true;
+    music.play();
     revealInvitation();
 });
 

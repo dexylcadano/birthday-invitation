@@ -90,5 +90,14 @@
 </section>
 <footer><span class="script">See you under the disco ball.</span><p>{{ strtoupper($eventDate->format('F d, Y')) }} · A NIGHT TO REMEMBER</p><p><a href="{{ route('admin.login') }}">Host login</a></p></footer>
 </main>
+<div class="music-player" id="music-player" hidden>
+<audio id="invitation-music" src="{{ asset('Madonna - Material Girl (Lyrics) Cause we are living in a material world.mp3') }}" loop preload="none"></audio>
+<span class="music-record" aria-hidden="true"></span>
+<button class="music-control" type="button" aria-label="Play background music" aria-controls="invitation-music" title="Play background music">
+<svg class="music-icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5v14l11-7z" fill="currentColor"/></svg>
+<svg class="music-icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zm6 0h4v14h-4z" fill="currentColor"/></svg>
+</button>
+<span class="sr-only" role="status"></span>
+</div>
 <noscript><style>.entrance{display:none}.reveal{opacity:1;transform:none}</style><p class="noscript-notice">JavaScript enhances animations and the countdown. You can still submit your RSVP using this form.</p></noscript>
 </body></html>
