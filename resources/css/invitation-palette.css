@@ -1,0 +1,51 @@
+/* Public invitation palette: blood red, white, gold and neutral chrome. */
+:root { --burgundy: #780606; --wine: #780606; --cream: #fff; --black: #101010; --silver: #c7c9ce; --gold: #d9b66d; --pink: #d9b66d; }
+body { background: #780606; color: #fff; }
+.entrance, .hero, .countdown-section, .details-section { background-color: #780606; color: #fff; }
+.entrance-frame { background: rgb(16 16 16 / 45%); }
+.entrance .eyebrow, .entrance-sub, .opening-hint { color: #fff; }
+.envelope, .envelope-pocket, .envelope-flap { background-color: #780606; background-blend-mode: normal, luminosity; }
+.envelope-paper { background: #780606; color: #fff; }
+.invitation-card { background: #780606; color: #fff; border-color: #780606; }
+.invitation-card .celebrant, .birthday-title, .date-line { color: #fff; }
+.invitation-card .eyebrow, .hero-caption .script { color: #d9b66d; }
+.hero-venue { background: #d9b66d; color: #780606; }
+.hero .button, .button, .rsvp-card .button, .rsvp-calendar-button { background: #d9b66d; color: #780606; border-color: #d9b66d; }
+.hero .button:hover, .button:hover, .rsvp-card .button:hover, .rsvp-calendar-button:hover { background: #fff; color: #780606; border-color: #fff; }
+.countdown-marquee { background: rgb(16 16 16 / 85%); }
+.countdown-marquee .countdown > div { background: #780606; color: #fff; border-color: #d9b66d; }
+.countdown-heading h2 em, .details-heading .script { color: #fff; }
+.party-ribbon { background: #d9b66d; color: #780606; }
+.event-ticket { background: #780606; color: #fff; border-color: #d9b66d; }
+.event-ticket dt, .ticket-header, .ticket-footer { color: #d9b66d; }
+.event-ticket dd, .event-ticket dd small, .event-ticket a { color: #fff; }
+.event-details > div { border-color: #d9b66d66; }
+.event-ticket::before, .event-ticket::after { background: #780606; border-color: #d9b66d; }
+.program-section, .gallery-section { background: #780606; color: #fff; }
+.program-heading h2 em, .gallery-heading h2 em, .gallery-heading > p, .program-intro { color: #fff; }
+.program-segment { background: rgb(16 16 16 / 20%); }
+.program-time { background: #fff; color: #780606; }
+.program-item:nth-child(even) .program-time { background: #d9b66d; color: #780606; }
+.gallery-frame, .gallery-slide { background: #101010; }
+.gallery-arrow { background: #780606; color: #fff; }
+.gallery-arrow:not(:disabled):hover { background: #101010; }
+.rsvp-section { background: #780606; color: #fff; }
+.rsvp-intro, .rsvp-intro .eyebrow, .rsvp-intro .script, .rsvp-title-line { color: #fff; }
+.rsvp-photo::before { background: radial-gradient(ellipse, rgb(255 255 255 / 15%), transparent 70%); }
+.rsvp-card { background: #780606; color: #fff; border-color: #d9b66d; box-shadow: 0 12px 35px rgb(0 0 0 / 18%); }
+.rsvp-card :is(label, legend, label span) { color: #fff; }
+.rsvp-card input:not([type=radio]):not([type=checkbox]), .rsvp-card textarea, .rsvp-card select {
+    background: rgb(16 16 16 / 35%); color: #fff; border-color: #c7c9ce;
+}
+.rsvp-card input::placeholder, .rsvp-card textarea::placeholder { color: #ddd; opacity: 1; }
+.rsvp-card input[type=radio], .rsvp-card input[type=checkbox] { accent-color: #d9b66d; }
+.rsvp-card select option { background: #780606; color: #fff; }
+.rsvp-card :focus-visible, a:focus-visible, button:focus-visible { outline-color: #d9b66d; }
+.rsvp-card .field-error, .rsvp-card .error, .rsvp-card [role=alert] { color: #fff; }
+.form-notice.success, .form-notice.error { color: #fff; background: #101010; border-color: #d9b66d; }
+.rsvp-card input[aria-invalid=true] { border: 2px solid #fff; }
+.rsvp-card .preview-note { background: #101010; color: #fff; border-color: #d9b66d; }
+.rsvp-confirmation { background-color: #780606; color: #fff; }
+.rsvp-confirmation-close, .rsvp-confirmation-date { color: #fff; }
+footer { background: #101010; color: #fff; }
+html, .entrance { scrollbar-color: #d9b66d #780606; }
