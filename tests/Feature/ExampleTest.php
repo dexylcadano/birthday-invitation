@@ -12,7 +12,19 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase { refreshDatabase as private refreshDatabaseAfterIsolationCheck; }
+
+    public function refreshDatabase(): void
+    {
+        $expected = 'madonna_birthday_invitation_test';
+        if (! app()->environment('testing')
+            || DB::connection()->getDatabaseName() !== $expected
+            || DB::selectOne('SELECT DATABASE() AS current_database')->current_database !== $expected) {
+            throw new \RuntimeException('Refusing to refresh a database outside the dedicated test database.');
+        }
+
+        $this->refreshDatabaseAfterIsolationCheck();
+    }
 
     public function test_public_invitation_uses_database_event_content_and_requested_rsvp_form(): void
     {

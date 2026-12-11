@@ -56,6 +56,10 @@ document.querySelector('.skip').addEventListener('click', () => {
 document.querySelectorAll('.program-heading > *, .program-flow-time, .program-flow-body h3, .program-flow-body li').forEach(element => {
     element.classList.add('reveal', 'program-text');
 });
+document.querySelectorAll('.hero-caption > p').forEach((element, index) => {
+    element.classList.add('reveal', 'hero-story-line');
+    element.style.setProperty('--story-delay', `${index * 140}ms`);
+});
 const reveals = document.querySelectorAll('.reveal');
 if (reduced.matches || !('IntersectionObserver' in window)) {
     reveals.forEach(element => element.classList.add('visible'));
