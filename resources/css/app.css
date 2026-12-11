@@ -210,10 +210,8 @@ input[type='color'] { min-height: 48px; padding: .3rem; }
 .admin-table th { color: #777169; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
 .admin-table td { font-size: .85rem; }
 .admin-table td small { display: block; color: #817b73; }
-.guest-table { min-width: 1050px; }
-.guest-table input, .guest-table select { min-width: 140px; border-color: #d1ccc3; background: #fbfaf7; font-size: .82rem; }
-.guest-table td:first-child input { min-width: 180px; }
-.guest-table td:nth-child(3) input { min-width: 220px; }
+.guest-table { min-width: 28rem; }
+.guest-table td:first-child { overflow-wrap: anywhere; }
 .compact-form { max-width: 900px; margin-top: 2rem; border-top: 1px solid #e3dfd7; padding-top: 2rem; }
 .compact-form h2 { margin: 0; font-family: var(--serif); font-size: 2rem; font-weight: 400; }
 .table-actions { display: flex; gap: .4rem; }

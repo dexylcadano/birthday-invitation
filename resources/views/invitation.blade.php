@@ -67,7 +67,7 @@
 <figure class="celebrant-portrait"><div><img src="{{ asset('storage/'.$event->hero_image) }}" alt="{{ $event->hero_image_alt ?: $event->celebrant_name }}" style="object-position: {{ $event->portrait_x }}% {{ $event->portrait_y }}%; transform: scale({{ $event->portrait_scale }});"></div></figure>
 @endif
 <div class="hero-caption"><span class="script">{{ $event->headline ?: "You're on the list." }}</span><p>Fifty years of making statements, breaking boundaries, and living life unapologetically.</p>
-<p>Tonight, we celebrate a woman who was never meant to blend in, but always born to stand out.</p>
+<p>Tonight, we celebrate a woman who was never meant to blend in, but was always born to stand out.</p>
 <p>An evening of glamour, music, laughter, and unforgettable moments awaits.</p>
 <p>Because darling, fifty has never looked this fabulous!</p></div>
 </section>
@@ -116,9 +116,23 @@
 </header>
 <ol class="program-flow">
 @foreach($event->programItems as $item)
-<li class="program-flow-item">
-<span class="program-flow-time">{{ $item->time_label }}</span>
-<div class="program-flow-body"><h3>{{ $item->title }}</h3>@if($item->description)<ul><li>{{ $item->description }}</li></ul>@endif</div></li>
+    @php
+        $lines = preg_split('/\R/u', $item->description ?? '');
+        $bullets = array_filter(array_map('trim', $lines), fn (string $line) => $line !== '');
+    @endphp
+    <li class="program-flow-item">
+        <span class="program-flow-time">{{ $item->time_label }}</span>
+        <div class="program-flow-body">
+            <h3>{{ $item->title }}</h3>
+            @if($bullets)
+                <ul>
+                    @foreach($bullets as $bullet)
+                        <li>{{ $bullet }}</li>
+                    @endforeach
+                </ul>
+            @endif
+        </div>
+    </li>
 @endforeach
 </ol>
 </section>
@@ -131,12 +145,8 @@
 <div class="rsvp-intro rsvp-editorial">
 <p class="eyebrow">SAVE YOUR SPOT ON THE DANCE FLOOR</p>
 <span class="rsvp-copy-ornament" aria-hidden="true"><i></i>✦<i></i></span>
-<h2 class="rsvp-copy-title">Confirm your<br><em>attendance below.</em></h2>
-@if($guest)
-<p class="rsvp-copy-note">This invitation was prepared for <strong>{{ $guest->full_name }}</strong>.</p>
-@else
-<p class="rsvp-copy-note">Submit again with the same cellphone number to update your RSVP.</p>
-@endif
+<h2 class="rsvp-copy-title" id="rsvp-title">Confirm your<br><em>attendance below.</em></h2>
+<p class="rsvp-copy-note">Submit again with the same full name and cellphone number to update your RSVP.</p>
 </div>
 @include('invitation.rsvp')
 </section>

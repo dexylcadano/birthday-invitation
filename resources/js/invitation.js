@@ -25,8 +25,11 @@ function revealInvitation(focus = true) {
 document.documentElement.classList.add('js');
 if (hasFeedback) {
     revealInvitation(false);
+    const confirmation = document.querySelector('#rsvp-confirmation');
     const feedback = document.querySelector('.form-notice');
-    if (feedback) {
+    if (confirmation && typeof confirmation.showModal === 'function') {
+        requestAnimationFrame(() => confirmation.showModal());
+    } else if (feedback) {
         requestAnimationFrame(() => {
             feedback.scrollIntoView({ block: 'center' });
             feedback.focus({ preventScroll: true });

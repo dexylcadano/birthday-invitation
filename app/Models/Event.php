@@ -19,6 +19,6 @@ class Event extends Model
 
     public function programItems(): HasMany
     {
-        return $this->hasMany(ProgramItem::class)->orderBy('sort_order');
+        return $this->hasMany(ProgramItem::class)->orderBy('sort_order')->orderBy('id');
     }
 }

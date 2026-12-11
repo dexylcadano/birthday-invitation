@@ -11,7 +11,7 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
-        $event = Event::query()->firstOrFail();
+        $event = Event::query()->with('programItems')->firstOrFail();
         $guests = Guest::query()->orderBy('full_name')->get();
 
         return view('admin.dashboard', compact('event', 'guests'));

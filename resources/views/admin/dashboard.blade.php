@@ -25,6 +25,7 @@
     <div class="admin-layout">
         <aside class="admin-sidebar" aria-label="Administration sections">
             <a href="#invitation-settings">Invitation</a>
+            <a href="#program-manager">Program Flow</a>
             <a href="#guest-manager">Guest list</a>
         </aside>
 
@@ -74,12 +75,14 @@
             </form>
         </section>
 
+        @include('admin.program-settings')
+
         <section class="admin-section" id="guest-manager">
             <div class="admin-section-heading">
                 <div>
                     <p class="eyebrow">Administration</p>
                     <h1>Guest List</h1>
-                    <p>Manage attendee contact details and attendance status.</p>
+                    <p>Review attendee contact details and attendance status.</p>
                 </div>
                 <a class="admin-button" href="{{ route('admin.guests.export') }}">Download for Excel</a>
             </div>
@@ -90,42 +93,30 @@
                         <tr>
                             <th>Guest</th>
                             <th>Cellphone</th>
-                            <th>Email</th>
                             <th>Attendance</th>
-                            <th>Notes</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse($guests as $guest)
                             <tr>
-                                <td><input form="guest-update-{{ $guest->id }}" name="full_name" value="{{ $guest->full_name }}" required maxlength="255" aria-label="Full name"></td>
-                                <td><input form="guest-update-{{ $guest->id }}" name="cellphone_number" value="{{ $guest->cellphone_number }}" maxlength="30" inputmode="tel" aria-label="Cellphone number"></td>
-                                <td><input form="guest-update-{{ $guest->id }}" type="email" name="email" value="{{ $guest->email }}" maxlength="255" aria-label="Email"></td>
+                                <td><strong>{{ $guest->full_name }}</strong></td>
+                                <td>{{ $guest->cellphone_number ?: '—' }}</td>
                                 <td>
-                                    <select form="guest-update-{{ $guest->id }}" name="attendance" required aria-label="Attendance">
-                                        @foreach(['pending' => 'Pending', 'attending' => 'Attending', 'declined' => 'Declined'] as $value => $label)
-                                            <option value="{{ $value }}" @selected($guest->attendance === $value)>{{ $label }}</option>
-                                        @endforeach
-                                    </select>
+                                    <span @class(['status-pill', 'live' => $guest->attendance === 'attending'])>{{ ucfirst($guest->attendance) }}</span>
                                 </td>
-                                <td><input form="guest-update-{{ $guest->id }}" name="notes" value="{{ $guest->notes }}" maxlength="1000" aria-label="Notes"></td>
-                                <td class="table-actions">
-                                    <form id="guest-update-{{ $guest->id }}" action="{{ route('admin.guests.update', $guest) }}" method="post">
-                                        @csrf
-                                        @method('put')
-                                        <button class="admin-button" type="submit">Save</button>
-                                    </form>
-                                    <form action="{{ route('admin.guests.destroy', $guest) }}" method="post" data-confirm="Remove this guest from the list?">
+                                <td>
+                                    <form action="{{ route('admin.guests.destroy', $guest, absolute: false) }}" method="post"
+                                          data-confirm="Remove {{ $guest->full_name }} from the guest list?">
                                         @csrf
                                         @method('delete')
-                                        <button class="admin-button danger" type="submit">Remove</button>
+                                        <button class="admin-button danger" type="submit" aria-label="Remove {{ $guest->full_name }}">Remove</button>
                                     </form>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6">No guests have been added yet.</td>
+                                <td colspan="4">No guests have been added yet.</td>
                             </tr>
                         @endforelse
                     </tbody>
@@ -138,7 +129,6 @@
                 <div class="admin-grid two">
                     <label>Full name *<input name="full_name" value="{{ old('full_name') }}" required maxlength="255"></label>
                     <label>Cellphone number<input name="cellphone_number" value="{{ old('cellphone_number') }}" maxlength="30" inputmode="tel"></label>
-                    <label>Email<input type="email" name="email" value="{{ old('email') }}" maxlength="255"></label>
                     <label>Attendance *
                         <select name="attendance" required>
                             @foreach(['pending' => 'Pending', 'attending' => 'Attending', 'declined' => 'Declined'] as $value => $label)
@@ -147,7 +137,6 @@
                         </select>
                     </label>
                 </div>
-                <label>Notes<textarea name="notes" rows="3" maxlength="1000">{{ old('notes') }}</textarea></label>
                 <button class="admin-button primary" type="submit">Add guest</button>
             </form>
         </section>

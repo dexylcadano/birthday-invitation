@@ -21,15 +21,16 @@ html.entrance-active { scrollbar-gutter: auto; }
 }
 .rsvp-card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9b66d66; background: #850004; color: #fff; }
 .rsvp-card form { display: grid; gap: 1.5rem; padding: 0; border: 0; background: transparent; box-shadow: none; }
-.rsvp-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.rsvp-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
 .rsvp-card label { display: grid; gap: .55rem; color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
 .rsvp-card input:not([type=radio]) { display: block; width: 100%; max-width: 100%; min-height: 3.6rem; border: 1px solid #f7dede; border-radius: 0; background: #62090c; padding: .9rem; color: #fff; font: inherit; letter-spacing: 0; text-transform: none; }
 .rsvp-card input::placeholder { color: #f5dddd; opacity: 1; }
+.rsvp-phone-field small { display: block; margin-top: .4rem; color: #f5dddd; font-size: .8rem; line-height: 1.4; }
 .rsvp-attendance { min-width: 0; margin: 0; border: 0; padding: 0; }
-.rsvp-attendance legend { margin-bottom: .85rem; color: #fff; font-size: 1rem; font-weight: 700; }
-.rsvp-attendance-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.rsvp-attendance-options label { display: flex; align-items: center; gap: .75rem; font-size: .88rem; }
-.rsvp-attendance-options input[type=radio] { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; margin: 0; accent-color: #d9b66d; }
+.rsvp-attendance legend { margin-bottom: .25rem; color: #fff; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+.rsvp-attendance-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.rsvp-attendance-options label { display: flex; align-items: center; min-height: 2.75rem; gap: clamp(.5rem, 2vw, .75rem); font-size: .8125rem; line-height: 1.4; cursor: pointer; }
+.rsvp-attendance-options input[type=radio] { appearance: auto; color-scheme: light; width: 1.125rem; height: 1.125rem; flex: 0 0 auto; margin: 0; accent-color: #d9b66d; cursor: pointer; }
 .rsvp-card .button { width: 100%; min-height: 3.25rem; border-color: var(--host-accent, #d9b66d); font-size: 1rem; }
 .rsvp-card .button:disabled { cursor: wait; opacity: .65; }
 .rsvp-card :focus-visible { outline: 3px solid var(--host-secondary, #9b6630); outline-offset: 3px; }
@@ -37,8 +38,21 @@ html.entrance-active { scrollbar-gutter: auto; }
 .form-notice.success { background: #edf5ed; color: #315a37; }
 .form-notice.error { background: #fff; color: #780606; }
 .form-notice ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+.rsvp-confirmation {
+    width: min(760px, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border: 1px solid #e5bf79;
+    box-shadow: 0 28px 90px #100101cc, inset 0 0 0 8px #d9b66d33;
+    overflow: auto;
+}
+.rsvp-confirmation::backdrop { background: rgba(16, 1, 1, .78); backdrop-filter: blur(5px); }
+.rsvp-confirmation-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: min(330px, 55dvh); max-width: 29rem; }
+.rsvp-confirmation .eyebrow { color: #e5bf79; }
+.rsvp-confirmation h2 { margin: .25rem 0 1.2rem; font-size: clamp(2rem, 5vw, 3.8rem); line-height: 1.1; }
+.rsvp-confirmation-close { margin-top: 1.25rem; padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; cursor: pointer; }
 @media (max-width: 40rem) {
-    .rsvp-field-grid, .rsvp-attendance-options { grid-template-columns: 1fr; }
+    .rsvp-field-grid { grid-template-columns: 1fr; }
 }
 .guest-list-card { display: grid; align-content: center; gap: 1.2rem; min-height: 300px; text-align: center; }
 .guest-list-card h3 { margin: 0; color: #4b060b; font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(2.25rem, 5vw, 4.5rem); font-weight: 500; line-height: 1; }
@@ -92,8 +106,6 @@ html.entrance-active { scrollbar-gutter: auto; }
     }
     /* Leave room for the floating control at the end of the page. */
     footer { padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px)); }
-    .rsvp-card .field-grid, .rsvp-card .attendance-options { grid-template-columns: 1fr; }
-    .rsvp-card .field-grid .field-wide { grid-column: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
