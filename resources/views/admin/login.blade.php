@@ -10,7 +10,7 @@
         <a class="admin-mark" href="{{ route('invitation') }}">I/A</a>
         <p class="eyebrow">Host access</p>
         <h1>Manage the night.</h1>
-        <p>Sign in to update the invitation, guest list, RSVPs, and email reminders.</p>
+        <p>Sign in to manage the birthday celebration guest list.</p>
 
         @if($errors->any())
             <div class="form-notice error" role="alert">{{ $errors->first() }}</div>

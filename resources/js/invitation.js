@@ -25,12 +25,8 @@ function revealInvitation(focus = true) {
 document.documentElement.classList.add('js');
 if (hasFeedback) {
     revealInvitation(false);
-    const confirmation = document.querySelector('#rsvp-confirmation');
     const feedback = document.querySelector('.form-notice');
-    if (confirmation && typeof confirmation.showModal === 'function') {
-        requestAnimationFrame(() => confirmation.showModal());
-    } else if (feedback) {
-        feedback.tabIndex = -1;
+    if (feedback) {
         requestAnimationFrame(() => {
             feedback.scrollIntoView({ block: 'center' });
             feedback.focus({ preventScroll: true });
@@ -102,17 +98,11 @@ document.addEventListener('visibilitychange', () => {
         timer = setInterval(updateCountdown, 1000);
     }
 });
-// Keep a conventional POST: server validation and redirects remain authoritative.
+
 const form = document.querySelector('#rsvp-form');
-form.addEventListener('submit', () => {
+form?.addEventListener('submit', () => {
     const button = form.querySelector('[type="submit"]');
     button.disabled = true;
     button.textContent = 'Saving your RSVP…';
     form.setAttribute('aria-busy', 'true');
-});
-window.addEventListener('pageshow', () => {
-    const button = form.querySelector('[type="submit"]');
-    button.disabled = false;
-    button.textContent = 'Send my RSVP';
-    form.removeAttribute('aria-busy');
 });

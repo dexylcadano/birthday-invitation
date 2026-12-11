@@ -2,7 +2,7 @@
 html { overflow-x: clip; }
 body { min-width: 320px; }
 main, section, .rsvp-card { min-width: 0; }
-/* A missing JavaScript bundle must never hide the invitation or its form. */
+/* A missing JavaScript bundle must never hide the invitation. */
 html:not(.js) .entrance { display: none; }
 html:not(.js) .reveal { opacity: 1; transform: none; }
 [hidden] { display: none !important; }
@@ -19,77 +19,32 @@ html.entrance-active { scrollbar-gutter: auto; }
     scrollbar-width: thin;
     scrollbar-color: #b8966066 transparent;
 }
-.rsvp-card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9b66d66; background: #f6f0e6; color: #780606; }
-.rsvp-card form { padding: 0; border: 0; box-shadow: none; background: transparent; }
-.rsvp-card .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
-.rsvp-card .field-grid .field-wide { grid-column: 1 / -1; }
-.rsvp-card label { display: block; margin-bottom: 1.25rem; font-size: 1rem; }
-.rsvp-card input:not([type=radio]):not([type=checkbox]), .rsvp-card textarea, .rsvp-card select {
-    display: block; width: 100%; max-width: 100%; margin-top: .5rem; padding: .85rem;
-    border: 1px solid #78060655; border-radius: 0; background: #fffcf8; color: #260202; font: inherit;
-}
-.rsvp-card textarea { resize: vertical; min-height: 7rem; }
-.rsvp-card select { appearance: auto; }
-.rsvp-card fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
-.rsvp-card legend { margin-bottom: .75rem; font-weight: 600; font-size: 1rem; }
-.rsvp-card .attendance-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-.rsvp-card .attendance-options label, .rsvp-card .stacked-options label, .rsvp-card .consent {
-    display: flex; align-items: flex-start; gap: .7rem; font-size: 1rem;
-}
-.rsvp-card input[type=radio], .rsvp-card input[type=checkbox] { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin-top: .25rem; accent-color: #780606; }
-.rsvp-card .button { width: 100%; min-height: 3.25rem; font-size: 1rem; }
-.rsvp-card .button:disabled { opacity: .65; cursor: wait; }
-.form-notice { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid currentColor; font-size: 1rem; overflow-wrap: anywhere; }
-.form-notice.success { color: #3b3b3b; background: #edf5ed; }
-.form-notice.error { color: #780606; background: #ffffff; }
-.rsvp-confirmation {
-    width: min(760px, calc(100% - 2rem));
-    max-width: 100%;
-    max-height: min(90dvh, 700px);
-    min-height: 430px;
-    margin: auto;
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    border: 1px solid #e5bf79;
-    color: #fff7ec;
-    background-color: #1d0101;
-    background-image: linear-gradient(90deg, rgba(20, 1, 1, .96) 0%, rgba(20, 1, 1, .87) 45%, rgba(20, 1, 1, .38) 100%), url('/images/laposter-3-dialog.jpg');
-    background-size: cover;
-    background-position: center 30%;
-    box-shadow: 0 28px 90px #100101cc, inset 0 0 0 8px #d9b66d33;
-    overflow: auto;
-}
-.rsvp-confirmation[open] { animation: confirmation-arrive .5s ease-out both; }
-.rsvp-confirmation::backdrop { background: rgba(16, 1, 1, .78); backdrop-filter: blur(5px); }
-.rsvp-confirmation-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 330px; max-width: 29rem; }
-.rsvp-confirmation .eyebrow { color: #e5bf79; }
-.rsvp-confirmation h2 { margin: .25rem 0 1.2rem; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; }
-.rsvp-confirmation p { line-height: 1.6; }
-.rsvp-confirmation-date { color: #f1d8b0; font-size: .95rem; }
-.rsvp-calendar-button { margin-top: .4rem; background: #e3bc77; border-color: #e3bc77; color: #240202; text-align: center; }
-.rsvp-calendar-button:hover { background: #f2d69c; }
-.rsvp-confirmation-close { margin-top: 1.25rem; padding: .4rem 0; border: 0; background: transparent; color: #fff7ec; text-decoration: underline; text-underline-offset: .25em; }
-.rsvp-confirmation :focus-visible { outline: 3px solid #fff7ec; outline-offset: 4px; }
-@keyframes confirmation-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+.rsvp-card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9b66d66; background: #850004; color: #fff; }
+.rsvp-card form { display: grid; gap: 1.5rem; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.rsvp-field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.rsvp-card label { display: grid; gap: .55rem; color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.rsvp-card input:not([type=radio]) { display: block; width: 100%; max-width: 100%; min-height: 3.6rem; border: 1px solid #f7dede; border-radius: 0; background: #62090c; padding: .9rem; color: #fff; font: inherit; letter-spacing: 0; text-transform: none; }
+.rsvp-card input::placeholder { color: #f5dddd; opacity: 1; }
+.rsvp-attendance { min-width: 0; margin: 0; border: 0; padding: 0; }
+.rsvp-attendance legend { margin-bottom: .85rem; color: #fff; font-size: 1rem; font-weight: 700; }
+.rsvp-attendance-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.rsvp-attendance-options label { display: flex; align-items: center; gap: .75rem; font-size: .88rem; }
+.rsvp-attendance-options input[type=radio] { width: 1.15rem; height: 1.15rem; flex: 0 0 auto; margin: 0; accent-color: #d9b66d; }
+.rsvp-card .button { width: 100%; min-height: 3.25rem; border-color: var(--host-accent, #d9b66d); font-size: 1rem; }
+.rsvp-card .button:disabled { cursor: wait; opacity: .65; }
+.rsvp-card :focus-visible { outline: 3px solid var(--host-secondary, #9b6630); outline-offset: 3px; }
+.form-notice { margin-bottom: 1.5rem; border: 1px solid currentColor; padding: 1rem; font-size: 1rem; overflow-wrap: anywhere; }
+.form-notice.success { background: #edf5ed; color: #315a37; }
+.form-notice.error { background: #fff; color: #780606; }
+.form-notice ul { margin: .5rem 0 0; padding-left: 1.2rem; }
 @media (max-width: 40rem) {
-    .rsvp-confirmation {
-        width: calc(100% - 1.25rem);
-        max-height: calc(100dvh - 1.25rem);
-        min-height: min(540px, calc(100dvh - 1.25rem));
-        padding: clamp(1.35rem, 5vw, 2rem);
-        background-image: linear-gradient(rgba(20, 1, 1, .73), rgba(20, 1, 1, .93)), url('/images/laposter-3-dialog.jpg');
-        background-position: center 28%;
-    }
-    .rsvp-confirmation-content { min-height: 0; }
-    .rsvp-confirmation h2 { font-size: clamp(2rem, 10vw, 3rem); }
-    .rsvp-calendar-button { display: block; width: 100%; }
+    .rsvp-field-grid, .rsvp-attendance-options { grid-template-columns: 1fr; }
 }
-.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.celebrant-portrait { position: relative; max-width: 15rem; margin: 2.5rem auto 0; border: 1px solid #d9b66d; padding: .5rem; }
-.celebrant-portrait > div { overflow: hidden; aspect-ratio: 4 / 5; }
-.celebrant-portrait img { width: 100%; height: 100%; object-fit: cover; }
+.guest-list-card { display: grid; align-content: center; gap: 1.2rem; min-height: 300px; text-align: center; }
+.guest-list-card h3 { margin: 0; color: #4b060b; font-family: "Bodoni Moda", Georgia, serif; font-size: clamp(2.25rem, 5vw, 4.5rem); font-weight: 500; line-height: 1; }
+.guest-list-card p { max-width: 34rem; margin: 0 auto; color: #5f4c45; }
+.guest-list-card .script { color: #780606; font-size: clamp(2rem, 4vw, 3.5rem); }
 .program-content p { white-space: pre-line; }
-.rsvp-card :focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--host-secondary, #9b6630); outline-offset: 3px; }
-.rsvp-card .button { border-color: var(--host-accent, #d9b66d); }
 .music-player {
     position: fixed; z-index: 40;
     right: calc(1.5rem + env(safe-area-inset-right, 0px));
@@ -298,7 +253,7 @@ html.entrance-active { scrollbar-gutter: auto; }
     background-repeat: no-repeat;
 }
 .hero-caption { text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
-.hero > .invitation-card, .hero > .hero-caption, .hero > .celebrant-portrait { z-index: 1; }
+.hero > .invitation-card, .hero > .hero-caption { z-index: 1; }
 .rsvp-glitter.hero-glitter { background: radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, .16), transparent 58%); }
 .rsvp-glitter.hero-glitter::before {
     opacity: .7;

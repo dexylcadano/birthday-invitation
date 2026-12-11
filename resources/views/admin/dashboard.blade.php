@@ -1,184 +1,156 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Invitation studio · {{ $event->celebrant_name }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Invitation administration</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="admin-page">
     <header class="admin-header">
         <a class="admin-mark" href="{{ route('admin.dashboard') }}">I/A</a>
-        <div><strong>Invitation studio</strong><span>{{ $event->celebrant_name }} · {{ $event->event_at->format('M j, Y') }}</span></div>
+        <div>
+            <strong>Invitation administration</strong>
+            <span>Birthday invitation administration</span>
+        </div>
         <nav>
-            <a href="{{ route('invitation') }}" target="_blank">View invitation</a>
-            <form action="{{ route('admin.logout') }}" method="post">@csrf<button type="submit">Sign out</button></form>
+            <a href="{{ route('invitation') }}" target="_blank" rel="noopener">View invitation</a>
+            <form action="{{ route('admin.logout') }}" method="post">
+                @csrf
+                <button type="submit">Sign out</button>
+            </form>
         </nav>
     </header>
 
     <div class="admin-layout">
         <aside class="admin-sidebar" aria-label="Administration sections">
-            <a href="#overview">Overview</a>
             <a href="#invitation-settings">Invitation</a>
-            <a href="#program-manager">Program</a>
             <a href="#guest-manager">Guest list</a>
-            <a href="#rsvp-manager">RSVPs</a>
-            <a href="#reminder-manager">Reminders</a>
-            <a href="#email-history">Email history</a>
         </aside>
 
         <main class="admin-content">
-            @if(session('status'))<div class="admin-flash" role="status">{{ session('status') }}</div>@endif
-            @if($errors->any())
-                <div class="form-notice error" role="alert"><strong>Please correct the following:</strong><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>
-            @endif
+        @if(session('status'))
+            <div class="admin-flash" role="status">{{ session('status') }}</div>
+        @endif
 
-            <section class="admin-section" id="overview">
-                <div class="admin-section-heading"><div><p class="eyebrow">Live overview</p><h1>Good evening, {{ auth()->user()->name }}.</h1></div><span class="status-pill {{ $event->is_published ? 'live' : '' }}">{{ $event->is_published ? 'Invitation live' : 'Invitation hidden' }}</span></div>
-                <div class="stat-grid">
-                    <article><span>On guest list</span><strong>{{ $stats['invited'] }}</strong></article>
-                    <article><span>Seats attending</span><strong>{{ $stats['attending'] }}</strong></article>
-                    <article><span>Declined</span><strong>{{ $stats['declined'] }}</strong></article>
-                </div>
-            </section>
-
-            <section class="admin-section" id="invitation-settings">
-                <div class="admin-section-heading"><div><p class="eyebrow">Invitation</p><h2>Event and visual settings</h2></div><span>Fields marked * are required</span></div>
-                <form class="admin-form" action="{{ route('admin.events.update', $event) }}" method="post" enctype="multipart/form-data">
-                    @csrf @method('put')
-                    <div class="admin-grid two">
-                        <label>Invitation title *<input name="title" value="{{ old('title', $event->title) }}" required></label>
-                        <label>Celebrant name *<input name="celebrant_name" value="{{ old('celebrant_name', $event->celebrant_name) }}" required></label>
-                        <label>Age<input type="number" name="age" value="{{ old('age', $event->age) }}" min="1" max="150"></label>
-                        <label>Hero headline *<input name="headline" value="{{ old('headline', $event->headline) }}" required></label>
-                        <label>Timezone *<input name="timezone" value="{{ old('timezone', $event->timezone) }}" required></label>
-                    </div>
-                    <label>Invitation introduction<textarea name="description" rows="3">{{ old('description', $event->description) }}</textarea></label>
-                    <div class="admin-grid two">
-                        <label>Event date and time *<input type="datetime-local" name="event_at" value="{{ old('event_at', $event->event_at->format('Y-m-d\TH:i')) }}" required></label>
-                        <label>RSVP deadline<input type="datetime-local" name="rsvp_deadline" value="{{ old('rsvp_deadline', $event->rsvp_deadline?->format('Y-m-d\TH:i')) }}"></label>
-                        <label>Venue *<input name="venue_name" value="{{ old('venue_name', $event->venue_name) }}" required></label>
-                        <label>Map URL<input type="url" name="maps_url" value="{{ old('maps_url', $event->maps_url) }}"></label>
-                    </div>
-                    <label>Venue address *<textarea name="venue_address" rows="2" required>{{ old('venue_address', $event->venue_address) }}</textarea></label>
-                    <label>Photo description<input name="hero_image_alt" value="{{ old('hero_image_alt', $event->hero_image_alt) }}"></label>
-
-                    <div class="image-editor">
-                        <div class="admin-portrait-preview" data-admin-portrait-preview>
-                            <img src="{{ $event->hero_image ? asset('storage/'.$event->hero_image) : asset('images/portrait-placeholder.svg') }}" alt="Preview" style="object-position:{{ $event->portrait_x }}% {{ $event->portrait_y }}%;transform:scale({{ $event->portrait_scale }})">
-                        </div>
-                        <div>
-                            <label>Celebrant portrait<input type="file" name="hero_image" accept="image/jpeg,image/png,image/webp,image/avif" data-image-input></label>
-                            <label>Horizontal position <output data-output-x>{{ $event->portrait_x }}%</output><input type="range" name="portrait_x" min="0" max="100" value="{{ old('portrait_x', $event->portrait_x) }}" data-portrait-x></label>
-                            <label>Vertical position <output data-output-y>{{ $event->portrait_y }}%</output><input type="range" name="portrait_y" min="0" max="100" value="{{ old('portrait_y', $event->portrait_y) }}" data-portrait-y></label>
-                            <label>Zoom <output data-output-scale>{{ $event->portrait_scale }}×</output><input type="range" name="portrait_scale" min="1" max="1.5" step="0.01" value="{{ old('portrait_scale', $event->portrait_scale) }}" data-portrait-scale></label>
-                        </div>
-                    </div>
-
-                    <div class="admin-grid two">
-                        <div class="color-control" data-color-control>
-                            <label>Gold accent<input type="color" name="accent_color" value="{{ old('accent_color', $event->accent_color) }}" data-theme-color></label>
-                            <small data-color-contrast-status aria-live="polite"></small>
-                        </div>
-                        <div class="color-control" data-color-control>
-                            <label>Electric accent<input type="color" name="secondary_color" value="{{ old('secondary_color', $event->secondary_color) }}" data-theme-color></label>
-                            <small data-color-contrast-status aria-live="polite"></small>
-                        </div>
-                    </div>
-                    <fieldset class="email-settings">
-                        <legend>Invitation email</legend>
-                        <p>These fields control the initial email sent to guests and do not replace the invitation-page content above.</p>
-                        <label>Email subject *<input name="invitation_subject" value="{{ old('invitation_subject', $event->invitation_subject) }}" required></label>
-                        <label>Invitation email message<textarea name="invitation_message" rows="4">{{ old('invitation_message', $event->invitation_message) }}</textarea></label>
-                    </fieldset>
-                    <label class="check-control"><input type="checkbox" name="is_published" value="1" @checked($event->is_published)><span>Public invitation is live</span></label>
-                    <button class="admin-button primary" type="submit">Save invitation</button>
-                </form>
-            </section>
-
-            <section class="admin-section" id="program-manager">
-                <div class="admin-section-heading"><div><p class="eyebrow">Program</p><h2>Shape the flow of the night</h2></div></div>
-                <div class="manager-list">
-                    @foreach($event->programItems as $item)
-                        <article class="manager-card">
-                            <form id="program-update-{{ $item->id }}" class="admin-grid program-row" action="{{ route('admin.program.update', $item) }}" method="post">
-                                @csrf @method('put')
-                                <label>Time<input name="time_label" value="{{ $item->time_label }}" required></label>
-                                <label>Title<input name="title" value="{{ $item->title }}" required></label>
-                                <label>Description<input name="description" value="{{ $item->description }}"></label>
-                                <label>Order<input type="number" name="sort_order" value="{{ $item->sort_order }}" min="0"></label>
-                                <button class="admin-button" type="submit">Update</button>
-                            </form>
-                            <form action="{{ route('admin.program.destroy', $item) }}" method="post">@csrf @method('delete')<button class="admin-button danger" type="submit" data-confirm="Remove this program item?">Remove</button></form>
-                        </article>
+        @if($errors->any())
+            <div class="form-notice error" role="alert">
+                <strong>Please correct the following:</strong>
+                <ul>
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
                     @endforeach
-                </div>
-                <details class="create-panel"><summary>Add a program item</summary>
-                    <form class="admin-form" action="{{ route('admin.program.store', $event) }}" method="post">@csrf
-                        <div class="admin-grid four"><label>Time<input name="time_label" required placeholder="6:30 PM"></label><label>Title<input name="title" required></label><label>Description<input name="description"></label><label>Order<input type="number" name="sort_order" value="50" min="0" required></label></div>
-                        <button class="admin-button primary" type="submit">Add to program</button>
-                    </form>
-                </details>
-            </section>
+                </ul>
+            </div>
+        @endif
 
-            <section class="admin-section" id="guest-manager">
-                <div class="admin-section-heading"><div><p class="eyebrow">Guest list</p><h2>Invitations and recipients</h2></div><form action="{{ route('admin.guests.send-pending', $event) }}" method="post">@csrf<button class="admin-button primary" type="submit">Send pending invitations</button></form></div>
-                <div class="table-wrap"><table class="admin-table"><thead><tr><th>Guest</th><th>Email</th><th>RSVP</th><th>Invitation</th><th>Actions</th></tr></thead><tbody>
-                    @forelse($event->guests as $guest)
+        <section class="admin-section" id="invitation-settings">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="eyebrow">Invitation</p>
+                    <h1>Event settings</h1>
+                    <p>Only details displayed on the public invitation are included here.</p>
+                </div>
+            </div>
+
+            <form class="admin-form" action="{{ route('admin.events.update', $event) }}" method="post">
+                @csrf
+                @method('put')
+                <div class="admin-grid two">
+                    <label>Invitation title *<input name="title" value="{{ old('title', $event->title) }}" required maxlength="150"></label>
+                    <label>Celebrant name *<input name="celebrant_name" value="{{ old('celebrant_name', $event->celebrant_name) }}" required maxlength="150"></label>
+                    <label>Age<input type="number" name="age" value="{{ old('age', $event->age) }}" min="1" max="150"></label>
+                    <label>Headline *<input name="headline" value="{{ old('headline', $event->headline) }}" required maxlength="190"></label>
+                    <label>Event date and time *<input type="datetime-local" name="event_at" value="{{ old('event_at', $event->event_at->format('Y-m-d\TH:i')) }}" required></label>
+                    <label>Timezone *<input name="timezone" value="{{ old('timezone', $event->timezone) }}" required maxlength="100"></label>
+                    <label>Venue name *<input name="venue_name" value="{{ old('venue_name', $event->venue_name) }}" required maxlength="190"></label>
+                    <label>Map URL<input type="url" name="maps_url" value="{{ old('maps_url', $event->maps_url) }}" maxlength="2000"></label>
+                </div>
+                <label>Invitation description<textarea name="description" rows="4" maxlength="2000">{{ old('description', $event->description) }}</textarea></label>
+                <label>Venue address *<textarea name="venue_address" rows="3" required maxlength="1000">{{ old('venue_address', $event->venue_address) }}</textarea></label>
+                <input type="hidden" name="is_published" value="0">
+                <label class="check-control"><input type="checkbox" name="is_published" value="1" @checked((bool) old('is_published', $event->is_published))><span>Public invitation is live</span></label>
+                <button class="admin-button primary" type="submit">Save invitation settings</button>
+            </form>
+        </section>
+
+        <section class="admin-section" id="guest-manager">
+            <div class="admin-section-heading">
+                <div>
+                    <p class="eyebrow">Administration</p>
+                    <h1>Guest List</h1>
+                    <p>Manage attendee contact details and attendance status.</p>
+                </div>
+                <a class="admin-button" href="{{ route('admin.guests.export') }}">Download for Excel</a>
+            </div>
+
+            <div class="table-wrap">
+                <table class="admin-table guest-table">
+                    <thead>
                         <tr>
-                            <td><strong>{{ $guest->full_name }}</strong><small>{{ $guest->notes }}</small></td><td>{{ $guest->email }}</td><td><span class="status-pill">{{ $guest->rsvp?->attendance ?? 'pending' }}</span></td><td>{{ $guest->invitation_sent_at?->diffForHumans() ?? 'Not sent' }}</td>
-                            <td class="table-actions">
-                                <form action="{{ route('admin.guests.send', $guest) }}" method="post">@csrf<button class="admin-button" type="submit">{{ $guest->invitation_sent_at ? 'Resend' : 'Send' }}</button></form>
-                                <details><summary class="admin-button">Edit</summary><form class="table-edit-form" action="{{ route('admin.guests.update', $guest) }}" method="post">@csrf @method('put')<label>Name<input name="full_name" value="{{ $guest->full_name }}" required></label><label>Email<input type="email" name="email" value="{{ $guest->email }}" required></label><label>Notes<input name="notes" value="{{ $guest->notes }}"></label><button class="admin-button primary" type="submit">Save guest</button></form></details>
-                                <form action="{{ route('admin.guests.destroy', $guest) }}" method="post">@csrf @method('delete')<button class="admin-button danger" data-confirm="Remove this guest?" type="submit">Remove</button></form>
-                            </td>
+                            <th>Guest</th>
+                            <th>Cellphone</th>
+                            <th>Email</th>
+                            <th>Attendance</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
                         </tr>
-                    @empty<tr><td colspan="5">No guests yet. Add the first recipient below.</td></tr>@endforelse
-                </tbody></table></div>
-                <details class="create-panel"><summary>Add a guest</summary>
-                    <form class="admin-form" action="{{ route('admin.guests.store', $event) }}" method="post">@csrf<div class="admin-grid three"><label>Full name<input name="full_name" required></label><label>Email<input type="email" name="email" required></label><label>Notes<input name="notes"></label></div><button class="admin-button primary" type="submit">Add guest</button></form>
-                </details>
-            </section>
+                    </thead>
+                    <tbody>
+                        @forelse($guests as $guest)
+                            <tr>
+                                <td><input form="guest-update-{{ $guest->id }}" name="full_name" value="{{ $guest->full_name }}" required maxlength="255" aria-label="Full name"></td>
+                                <td><input form="guest-update-{{ $guest->id }}" name="cellphone_number" value="{{ $guest->cellphone_number }}" maxlength="30" inputmode="tel" aria-label="Cellphone number"></td>
+                                <td><input form="guest-update-{{ $guest->id }}" type="email" name="email" value="{{ $guest->email }}" maxlength="255" aria-label="Email"></td>
+                                <td>
+                                    <select form="guest-update-{{ $guest->id }}" name="attendance" required aria-label="Attendance">
+                                        @foreach(['pending' => 'Pending', 'attending' => 'Attending', 'declined' => 'Declined'] as $value => $label)
+                                            <option value="{{ $value }}" @selected($guest->attendance === $value)>{{ $label }}</option>
+                                        @endforeach
+                                    </select>
+                                </td>
+                                <td><input form="guest-update-{{ $guest->id }}" name="notes" value="{{ $guest->notes }}" maxlength="1000" aria-label="Notes"></td>
+                                <td class="table-actions">
+                                    <form id="guest-update-{{ $guest->id }}" action="{{ route('admin.guests.update', $guest) }}" method="post">
+                                        @csrf
+                                        @method('put')
+                                        <button class="admin-button" type="submit">Save</button>
+                                    </form>
+                                    <form action="{{ route('admin.guests.destroy', $guest) }}" method="post" data-confirm="Remove this guest from the list?">
+                                        @csrf
+                                        @method('delete')
+                                        <button class="admin-button danger" type="submit">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="6">No guests have been added yet.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
 
-            <section class="admin-section" id="rsvp-manager">
-                <div class="admin-section-heading"><div><p class="eyebrow">Responses</p><h2>RSVP manager</h2></div><a class="admin-button" href="{{ route('admin.rsvps.export', $event) }}">Export CSV</a></div>
-                <div class="response-grid">
-                    @forelse($event->rsvps as $rsvp)
-                        <article class="response-card">
-                            <div><span class="status-pill {{ $rsvp->attendance === 'attending' ? 'live' : '' }}">{{ $rsvp->attendance }}</span><time>{{ $rsvp->created_at->format('M j, g:i A') }}</time></div>
-                            <h3>{{ $rsvp->full_name }}</h3><p>{{ $rsvp->cellphone_number ?: 'No cellphone recorded' }} · {{ $rsvp->email }}</p>
-                            <form class="inline-controls" action="{{ route('admin.rsvps.update', $rsvp) }}" method="post">@csrf @method('put')<select name="attendance"><option value="attending" @selected($rsvp->attendance === 'attending')>attending</option><option value="declined" @selected($rsvp->attendance === 'declined')>declined</option></select><button class="admin-button" type="submit">Update</button></form>
-                            <form action="{{ route('admin.rsvps.destroy', $rsvp) }}" method="post">@csrf @method('delete')<button class="admin-button danger" type="submit" data-confirm="Remove this RSVP response?">Remove response</button></form>
-                        </article>
-                    @empty<p>No RSVP responses yet.</p>@endforelse
+            <form class="admin-form compact-form" action="{{ route('admin.guests.store') }}" method="post">
+                @csrf
+                <h2>Add a guest</h2>
+                <div class="admin-grid two">
+                    <label>Full name *<input name="full_name" value="{{ old('full_name') }}" required maxlength="255"></label>
+                    <label>Cellphone number<input name="cellphone_number" value="{{ old('cellphone_number') }}" maxlength="30" inputmode="tel"></label>
+                    <label>Email<input type="email" name="email" value="{{ old('email') }}" maxlength="255"></label>
+                    <label>Attendance *
+                        <select name="attendance" required>
+                            @foreach(['pending' => 'Pending', 'attending' => 'Attending', 'declined' => 'Declined'] as $value => $label)
+                                <option value="{{ $value }}" @selected(old('attendance', 'pending') === $value)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                    </label>
                 </div>
-            </section>
-
-            <section class="admin-section" id="reminder-manager">
-                <div class="admin-section-heading"><div><p class="eyebrow">Automation</p><h2>Email reminder schedule</h2></div><span>Use {name} and {days} in messages</span></div>
-                <div class="manager-list">
-                    @foreach($event->reminderRules as $rule)
-                        <article class="manager-card reminder-card">
-                            <form class="admin-form compact" action="{{ route('admin.reminders.update', $rule, absolute: false) }}" method="post">
-                                @csrf
-                                @method('put')
-                                <div class="admin-grid four"><label>Name<input name="name" value="{{ $rule->name }}" required></label><label>Kind<select name="kind"><option value="weekly" @selected($rule->kind === 'weekly')>Weekly</option><option value="days_before" @selected($rule->kind === 'days_before')>Days before</option></select></label><label>Days before<input type="number" name="days_before" value="{{ $rule->days_before }}" min="0"></label><label>Weekday<select name="weekday">@foreach(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] as $number => $day)<option value="{{ $number }}" @selected($rule->weekday === $number)>{{ $day }}</option>@endforeach</select></label></div>
-                                <div class="admin-grid two"><label>Send time<input type="time" name="send_at" value="{{ substr($rule->send_at, 0, 5) }}" required></label><label>Subject<input name="subject" value="{{ $rule->subject }}" required></label></div><label>Message<textarea name="body" rows="3" required>{{ $rule->body }}</textarea></label>
-                                <div class="inline-controls"><label class="check-control"><input type="checkbox" name="is_active" value="1" @checked($rule->is_active)><span>Active</span></label><button class="admin-button" type="submit">Update rule</button></div>
-                            </form>
-                            <form action="{{ route('admin.reminders.destroy', $rule, absolute: false) }}" method="post">@csrf @method('delete')<button class="admin-button danger" type="submit" data-confirm="Remove this reminder rule?">Remove</button></form>
-                        </article>
-                    @endforeach
-                </div>
-                <details class="create-panel"><summary>Add a reminder rule</summary><form class="admin-form" action="{{ route('admin.reminders.store', $event, absolute: false) }}" method="post">@csrf
-                    <div class="admin-grid four"><label>Name<input name="name" required></label><label>Kind<select name="kind"><option value="days_before">Days before</option><option value="weekly">Weekly</option></select></label><label>Days before<input type="number" name="days_before" value="5" min="0"></label><label>Weekday<select name="weekday">@foreach(['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'] as $number => $day)<option value="{{ $number }}">{{ $day }}</option>@endforeach</select></label></div>
-                    <div class="admin-grid two"><label>Send time<input type="time" name="send_at" value="09:00" required></label><label>Subject<input name="subject" required></label></div><label>Message<textarea name="body" rows="3" required></textarea></label><label class="check-control"><input type="checkbox" name="is_active" value="1" checked><span>Active</span></label><button class="admin-button primary" type="submit">Add reminder</button>
-                </form></details>
-            </section>
-
-            <section class="admin-section" id="email-history">
-                <div class="admin-section-heading"><div><p class="eyebrow">Delivery log</p><h2>Recent email activity</h2></div><span>Latest 20 entries</span></div>
-                <div class="table-wrap"><table class="admin-table"><thead><tr><th>Recipient</th><th>Type</th><th>Subject</th><th>Status</th><th>Time</th></tr></thead><tbody>@forelse($emailLogs as $log)<tr><td>{{ $log->recipient }}</td><td>{{ $log->type }}</td><td>{{ $log->subject }}</td><td><span class="status-pill {{ $log->status === 'sent' ? 'live' : '' }}">{{ $log->status }}</span></td><td>{{ ($log->sent_at ?? $log->created_at)?->diffForHumans() }}</td></tr>@empty<tr><td colspan="5">No email activity yet.</td></tr>@endforelse</tbody></table></div>
-            </section>
+                <label>Notes<textarea name="notes" rows="3" maxlength="1000">{{ old('notes') }}</textarea></label>
+                <button class="admin-button primary" type="submit">Add guest</button>
+            </form>
+        </section>
         </main>
     </div>
 </body>

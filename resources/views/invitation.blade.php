@@ -2,7 +2,7 @@
     $eventDate = $event->event_at->copy()->timezone($event->timezone);
 @endphp
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#780606"><meta name="description" content="An evening of disco glamour. A birthday celebration on {{ $eventDate->format('F d, Y') }}."><title>{{ $event->title }} · {{ $event->celebrant_name }}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#780606"><meta name="description" content="An evening of disco glamour celebrating {{ $event->celebrant_name }} on {{ $eventDate->format('F j, Y') }}."><title>{{ $event->title }} · {{ $event->celebrant_name }}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 @vite(['resources/css/invitation.css', 'resources/js/invitation.js'])
 <style>:root { --host-accent: #D9B66D; --host-secondary: #C7C9CE; }</style>
@@ -59,14 +59,11 @@
 </div>
 <div class="date-line"><span>{{ strtoupper($eventDate->format('F')) }}</span><strong>{{ $eventDate->format('d') }}</strong><span>{{ $eventDate->format('Y') }}</span></div>
 <p class="hero-venue">{{ $event->venue_name }} · {{ $event->venue_address }}</p>
-<p class="eyebrow hero-edition">{{ $event->title }}</p>
+<p class="eyebrow hero-edition">{{ strtoupper($event->title) }}</p>
 <svg class="card-ornament ornament-bottom" viewBox="0 0 300 36" aria-hidden="true"><path d="M12 12 Q78 12 112 24 Q132 33 150 20 Q168 33 188 24 Q222 12 288 12 M95 12 Q130 9 150 20 Q170 9 205 12" fill="none" stroke="currentColor"/><path d="M150 8 L155 15 L150 22 L145 15Z" fill="currentColor"/></svg>
 <div class="card-glitter" aria-hidden="true"></div>
 </article>
-@if($event->hero_image)
-<figure class="celebrant-portrait"><div><img src="{{ asset('storage/'.$event->hero_image) }}" alt="{{ $event->hero_image_alt ?: $event->celebrant_name }}" style="object-position: {{ $event->portrait_x }}% {{ $event->portrait_y }}%; transform: scale({{ $event->portrait_scale }});"></div></figure>
-@endif
-<div class="hero-caption"><span class="script">{{ $event->headline ?: "You're on the list." }}</span><p>{{ $event->description }}</p><a class="button inline-block font-semibold no-underline cursor-pointer" href="#rsvp">CONFIRM YOUR ATTENDANCE</a></div>
+<div class="hero-caption"><span class="script">{{ $event->headline }}</span><p>{{ $event->description }}</p><a class="button inline-block font-semibold no-underline cursor-pointer" href="#rsvp">CONFIRM YOUR ATTENDANCE</a></div>
 </section>
 <section class="countdown-section reveal" aria-labelledby="countdown-title">
 <div class="countdown-stage grid grid-cols-1 items-center gap-12">
@@ -95,17 +92,11 @@
 @foreach($event->programItems as $item)
 <li class="program-flow-item">
 <span class="program-flow-time">{{ $item->time_label }}</span>
-<div class="program-flow-body"><h3>{{ $item->title }}</h3><ul>
-@foreach(preg_split('/\r\n|\r|\n/', $item->description ?? '') as $line)
-@if(trim($line) !== '')
-<li @class(['program-flow-note' => preg_match('/^\s+/', $line)])>{{ trim($line) }}</li>
-@endif
-@endforeach
-</ul></div></li>
+<div class="program-flow-body"><h3>{{ $item->title }}</h3>@if($item->description)<ul><li>{{ $item->description }}</li></ul>@endif</div></li>
 @endforeach
 </ol>
 </section>
-<section class="rsvp-section section-pad reveal grid grid-cols-1 tablet:grid-cols-[.9fr_1.1fr] gap-8 tablet:gap-20" id="rsvp" aria-label="RSVP">
+<section class="rsvp-section section-pad reveal grid grid-cols-1 tablet:grid-cols-[.9fr_1.1fr] gap-8 tablet:gap-20" id="rsvp" aria-labelledby="rsvp-title">
 <div class="rsvp-glitter" aria-hidden="true">
 @for ($spark = 0; $spark < 48; $spark++)
 <i style="--x: {{ 2 + (($spark * 47) % 96) }}%; --y: {{ ($spark * 31) % 68 }}%; --size: {{ 2 + ($spark % 4) }}px; --delay: -{{ ($spark * 7) % 13 }}s; --duration: {{ 9 + ($spark % 6) }}s; --drift: {{ (($spark * 19) % 55) - 27 }}px; --fall: {{ 18 + (($spark * 13) % 20) }}rem"></i>
@@ -114,30 +105,13 @@
 <div class="rsvp-intro rsvp-editorial">
 <p class="eyebrow">SAVE YOUR SPOT ON THE DANCE FLOOR</p>
 <span class="rsvp-copy-ornament" aria-hidden="true"><i></i>✦<i></i></span>
-<h2 class="rsvp-copy-title">Confirm your<br><em>attendance below.</em></h2>
-@if($guest)
-<p class="rsvp-copy-note">This invitation was prepared for <strong>{{ $guest->full_name }}</strong>.</p>
-@else
-<p class="rsvp-copy-note">Submit again with the same email<br class="rsvp-copy-break"> to update your RSVP.</p>
-@endif
+<h2 class="rsvp-copy-title" id="rsvp-title">Confirm your<br><em>attendance below.</em></h2>
+<p class="rsvp-copy-note">Enter your full name and contact number to join the guest list.</p>
 </div>
 @include('invitation.rsvp')
 </section>
 <footer><span class="script">See you under the disco ball.</span><p>{{ strtoupper($eventDate->format('F d, Y')) }} · A NIGHT TO REMEMBER</p><p><a href="{{ route('admin.login') }}">Host login</a></p></footer>
 </main>
-@if(session('rsvp_success') && in_array(session('rsvp_attendance'), ['attending', 'declined'], true))
-<dialog id="rsvp-confirmation" class="rsvp-confirmation" aria-labelledby="rsvp-confirmation-title" aria-describedby="rsvp-confirmation-message">
-<div class="rsvp-confirmation-content">
-<p class="eyebrow">YOUR RESPONSE IS IN</p>
-<h2 id="rsvp-confirmation-title">Thank you for responding!</h2>
-<p id="rsvp-confirmation-message">{{ session('rsvp_attendance') === 'attending' ? 'We look forward to seeing you at the celebration.' : 'We appreciate you letting us know. You will be missed!' }}</p>
-@if(session('rsvp_attendance') === 'attending')
-<p class="rsvp-confirmation-date">{{ $eventDate->format('F j, Y · g:i A') }} · {{ $event->timezone }}</p>
-@endif
-<form method="dialog"><button class="rsvp-confirmation-close" type="submit">Close</button></form>
-</div>
-</dialog>
-@endif
 <div class="music-player" id="music-player" hidden>
 <audio id="invitation-music" src="{{ asset('Madonna - Material Girl (Lyrics) Cause we are living in a material world.mp3') }}" loop preload="none"></audio>
 <span class="music-record" aria-hidden="true"></span>
@@ -147,5 +121,5 @@
 </button>
 <span class="sr-only" role="status"></span>
 </div>
-<noscript><style>.entrance{display:none}.reveal{opacity:1;transform:none}</style><p class="noscript-notice">JavaScript enhances animations and the countdown. You can still submit your RSVP using this form.</p></noscript>
+<noscript><style>.entrance{display:none}.reveal{opacity:1;transform:none}</style><p class="noscript-notice">JavaScript enhances the opening animation and countdown. All invitation details remain available on this page.</p></noscript>
 </body></html>

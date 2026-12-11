@@ -3,47 +3,26 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Event;
 use App\Models\Guest;
-use App\Services\InvitationMailer;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class GuestController extends Controller
 {
-    public function store(Request $request, Event $event): RedirectResponse
+    public function store(Request $request): RedirectResponse
     {
-        $validated = $request->validate([
-            'full_name' => ['required', 'string', 'max:150'],
-            'email' => ['required', 'email:rfc', 'max:190', Rule::unique('guests')->where('event_id', $event->id)],
-            'notes' => ['nullable', 'string', 'max:1000'],
-        ]);
+        $validated = $this->validateGuest($request);
 
-        $event->guests()->create($validated);
+        Guest::query()->create($validated);
 
-        return back()->with('status', 'Guest added to the invitation list.');
+        return back()->with('status', 'Guest added.');
     }
 
     public function update(Request $request, Guest $guest): RedirectResponse
     {
-        $validated = $request->validate([
-            'full_name' => ['required', 'string', 'max:150'],
-            'email' => [
-                'required', 'email:rfc', 'max:190',
-                Rule::unique('guests')->where('event_id', $guest->event_id)->ignore($guest->id),
-            ],
-            'notes' => ['nullable', 'string', 'max:1000'],
-        ]);
-
-        DB::transaction(function () use ($guest, $validated): void {
-            $guest->update($validated);
-            $guest->rsvp?->update([
-                'full_name' => $validated['full_name'],
-                'email' => strtolower($validated['email']),
-            ]);
-        });
+        $guest->update($this->validateGuest($request, $guest));
 
         return back()->with('status', 'Guest updated.');
     }
@@ -55,28 +34,41 @@ class GuestController extends Controller
         return back()->with('status', 'Guest removed.');
     }
 
-    public function send(Guest $guest, InvitationMailer $mailer): RedirectResponse
+    public function export(): StreamedResponse
     {
-        if ($guest->unsubscribed_at) {
-            return back()->withErrors(['email' => 'This guest unsubscribed from invitation email.']);
-        }
+        $filename = 'guest-list-'.now()->format('Y-m-d-His').'.csv';
 
-        $mailer->queueInvitation($guest);
+        return response()->streamDownload(function (): void {
+            $stream = fopen('php://output', 'wb');
+            fwrite($stream, "\xEF\xBB\xBF");
+            fputcsv($stream, ['Full name', 'Cellphone number', 'Email', 'Attendance', 'Notes', 'Added at']);
 
-        return back()->with('status', "Invitation queued for {$guest->email}.");
-    }
-
-    public function sendPending(Event $event, InvitationMailer $mailer): RedirectResponse
-    {
-        $count = 0;
-        $event->guests()
-            ->whereNull('invitation_sent_at')
-            ->whereNull('unsubscribed_at')
-            ->each(function (Guest $guest) use ($mailer, &$count): void {
-                $mailer->queueInvitation($guest);
-                $count++;
+            Guest::query()->orderBy('full_name')->each(function (Guest $guest) use ($stream): void {
+                fputcsv($stream, [
+                    $guest->full_name,
+                    $guest->cellphone_number,
+                    $guest->email,
+                    ucfirst($guest->attendance),
+                    $guest->notes,
+                    $guest->created_at?->toIso8601String(),
+                ]);
             });
 
-        return back()->with('status', "{$count} pending invitation(s) queued.");
+            fclose($stream);
+        }, $filename, ['Content-Type' => 'text/csv; charset=UTF-8']);
+    }
+
+    /** @return array<string, mixed> */
+    private function validateGuest(Request $request, ?Guest $guest = null): array
+    {
+        return $request->validate([
+            'full_name' => ['required', 'string', 'max:150'],
+            'cellphone_number' => ['nullable', 'string', 'max:30', 'regex:/^[0-9+().\-\s]{7,30}$/'],
+            'email' => ['nullable', 'email:rfc', 'max:190', Rule::unique('guests', 'email')->ignore($guest?->id)],
+            'attendance' => ['required', Rule::in(['pending', 'attending', 'declined'])],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ], [
+            'cellphone_number.regex' => 'Please enter a valid cellphone number.',
+        ]);
     }
 }
