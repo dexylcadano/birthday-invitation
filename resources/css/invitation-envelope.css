@@ -1,0 +1,67 @@
+/* Foil-stamped keepsake revealed from the leather envelope. */
+.envelope .envelope-paper {
+    display:flex;flex-direction:column;align-items:center;
+    inset:8px 12px;padding:20px 22px 14px;overflow:hidden;
+    color:#f7e8c8;text-align:center;
+    background:
+        radial-gradient(ellipse at 50% 0%,#c448322b,transparent 65%),
+        repeating-linear-gradient(32deg,#ffffff03 0 1px,transparent 1px 4px),
+        linear-gradient(135deg,#4b0609,#820e13 48%,#420408);
+    border:1px solid #d7b776;
+    box-shadow:inset 0 0 0 5px #52070b,inset 0 0 0 6px #d9b66d77,inset 0 0 30px #21010355,0 8px 24px #16000066;
+    letter-spacing:normal;
+    transition:transform 1.3s .85s cubic-bezier(.22,.68,.25,1);
+}
+.envelope .envelope-paper::before {
+    content:"";position:absolute;inset:11px;border:1px solid #d9b66d35;
+    margin:0;pointer-events:none;
+}
+.envelope .envelope-paper::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(112deg,transparent 25%,#ffedbf18 45%,transparent 62%);
+    transform:translateX(-120%);
+}
+.letter-kicker {font:500 .51rem/1.4 Montserrat,Arial,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#e7c990}
+.letter-title {display:block;margin:5px 0 0;font:400 2.55rem/1.12 "Great Vibes",cursive;color:#ffedc4;text-shadow:0 2px 10px #e8b65025}
+.letter-ornament {display:flex;align-items:center;justify-content:center;gap:10px;width:52%;margin:3px 0 5px;color:#e3bc6e;font-size:.7rem;line-height:1}
+.letter-ornament i {height:1px;flex:1;background:linear-gradient(90deg,transparent,#d9b66d)}
+.letter-ornament i:last-child {transform:rotate(180deg)}
+.envelope-paper .letter-date {
+    display:flex;align-items:center;justify-content:center;gap:13px;
+    font:400 1.8rem/1.2 "Bodoni Moda",Georgia,serif;
+    letter-spacing:.04em;color:#f9dda0;
+    text-shadow:0 1px 0 #8d5b22,0 2px 8px #15000055;
+}
+.letter-date>span {font-size:.65rem;color:#d9b66d}
+.letter-weekday {display:block;margin-top:6px;font:500 .48rem/1.5 Montserrat,Arial,sans-serif;text-transform:uppercase;letter-spacing:.19em;color:#ebd8b5}
+.letter-weekday>span {padding-inline:5px;color:#c69853}
+.letter-signoff {display:block;margin-top:10px;font:italic .64rem/1.4 Georgia,serif;color:#d4b681;letter-spacing:.04em}
+.letter-corner {position:absolute;width:23px;height:23px;border:1px solid #e3be76;pointer-events:none}
+.letter-corner::after {content:"";position:absolute;width:5px;height:5px;border:1px solid #e3be76;transform:rotate(45deg);top:5px;left:5px}
+.letter-corner-tl {top:15px;left:15px;border-right:0;border-bottom:0}
+.letter-corner-tr {top:15px;right:15px;transform:rotate(90deg);border-right:0;border-bottom:0}
+.letter-corner-bl {bottom:15px;left:15px;transform:rotate(-90deg);border-right:0;border-bottom:0}
+.letter-corner-br {bottom:15px;right:15px;transform:rotate(180deg);border-right:0;border-bottom:0}
+.envelope.opening .envelope-paper {transform:translateY(-72%)}
+.envelope.opening .envelope-paper::after {animation:letter-foil-reveal 1.7s 1.25s ease-out both}
+@keyframes letter-foil-reveal {to{transform:translateX(120%)}}
+@media(max-width:768px) {
+    .envelope .envelope-paper {padding:17px 18px 10px}
+    .letter-title {font-size:2.2rem}
+    .envelope-paper .letter-date {font-size:1.55rem;gap:11px}
+    .letter-kicker {font-size:.46rem}
+    .letter-signoff {margin-top:8px}
+}
+@media(max-width:390px) {
+    .envelope .envelope-paper {padding:15px 12px 8px}
+    .letter-kicker {font-size:.4rem;letter-spacing:.19em}
+    .letter-title {font-size:1.95rem;margin-top:4px}
+    .letter-ornament {margin:2px 0 4px}
+    .envelope-paper .letter-date {font-size:1.35rem;gap:9px}
+    .letter-weekday {font-size:.4rem;letter-spacing:.12em;margin-top:4px}
+    .letter-signoff {font-size:.55rem;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce) {
+    .envelope .envelope-paper {transition:none}
+    .envelope.opening .envelope-paper::after {animation:none;background:none}
+}

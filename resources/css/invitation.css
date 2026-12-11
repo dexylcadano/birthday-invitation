@@ -5,13 +5,13 @@
 @source "../js/**/*.js";
 
 @theme {
-    --color-burgundy: #720D19;
-    --color-wine: #8D1426;
-    --color-cream: #F6F0E6;
-    --color-chrome: #C7C9CE;
-    --color-jet: #171416;
-    --color-vintage-gold: #D9B66D;
-    --color-pop-pink: #DA4D82;
+    --color-burgundy: #780606;
+    --color-wine: #780606;
+    --color-cream: #ffffff;
+    --color-chrome: #c7c9ce;
+    --color-jet: #101010;
+    --color-vintage-gold: #d9b66d;
+    --color-pop-pink: #D9B66D;
     --font-display: "Bodoni Moda", Georgia, serif;
     --font-script: "Great Vibes", cursive;
     --font-body: Montserrat, Arial, sans-serif;
@@ -29,3 +29,7 @@
 }
 
 @import "./invitation-integration.css";
+
+@import "./invitation-palette.css";
+
+@import "./invitation-envelope.css";

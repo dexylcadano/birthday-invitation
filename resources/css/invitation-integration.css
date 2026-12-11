@@ -19,14 +19,14 @@ html.entrance-active { scrollbar-gutter: auto; }
     scrollbar-width: thin;
     scrollbar-color: #b8966066 transparent;
 }
-.rsvp-card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9b66d66; background: #f6f0e6; color: #720d19; }
+.rsvp-card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid #d9b66d66; background: #f6f0e6; color: #780606; }
 .rsvp-card form { padding: 0; border: 0; box-shadow: none; background: transparent; }
 .rsvp-card .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; }
 .rsvp-card .field-grid .field-wide { grid-column: 1 / -1; }
 .rsvp-card label { display: block; margin-bottom: 1.25rem; font-size: 1rem; }
 .rsvp-card input:not([type=radio]):not([type=checkbox]), .rsvp-card textarea, .rsvp-card select {
     display: block; width: 100%; max-width: 100%; margin-top: .5rem; padding: .85rem;
-    border: 1px solid #720d1955; border-radius: 0; background: #fffcf8; color: #32101a; font: inherit;
+    border: 1px solid #78060655; border-radius: 0; background: #fffcf8; color: #260202; font: inherit;
 }
 .rsvp-card textarea { resize: vertical; min-height: 7rem; }
 .rsvp-card select { appearance: auto; }
@@ -36,12 +36,53 @@ html.entrance-active { scrollbar-gutter: auto; }
 .rsvp-card .attendance-options label, .rsvp-card .stacked-options label, .rsvp-card .consent {
     display: flex; align-items: flex-start; gap: .7rem; font-size: 1rem;
 }
-.rsvp-card input[type=radio], .rsvp-card input[type=checkbox] { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin-top: .25rem; accent-color: #720d19; }
+.rsvp-card input[type=radio], .rsvp-card input[type=checkbox] { flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin-top: .25rem; accent-color: #780606; }
 .rsvp-card .button { width: 100%; min-height: 3.25rem; font-size: 1rem; }
 .rsvp-card .button:disabled { opacity: .65; cursor: wait; }
 .form-notice { margin-bottom: 1.5rem; padding: 1rem; border: 1px solid currentColor; font-size: 1rem; overflow-wrap: anywhere; }
-.form-notice.success { color: #24533b; background: #edf5ed; }
-.form-notice.error { color: #831e2d; background: #fff2ef; }
+.form-notice.success { color: #3b3b3b; background: #edf5ed; }
+.form-notice.error { color: #780606; background: #ffffff; }
+.rsvp-confirmation {
+    width: min(760px, calc(100% - 2rem));
+    max-width: 100%;
+    max-height: min(90dvh, 700px);
+    min-height: 430px;
+    margin: auto;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border: 1px solid #e5bf79;
+    color: #fff7ec;
+    background-color: #1d0101;
+    background-image: linear-gradient(90deg, rgba(20, 1, 1, .96) 0%, rgba(20, 1, 1, .87) 45%, rgba(20, 1, 1, .38) 100%), url('/images/laposter-3-dialog.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    box-shadow: 0 28px 90px #100101cc, inset 0 0 0 8px #d9b66d33;
+    overflow: auto;
+}
+.rsvp-confirmation[open] { animation: confirmation-arrive .5s ease-out both; }
+.rsvp-confirmation::backdrop { background: rgba(16, 1, 1, .78); backdrop-filter: blur(5px); }
+.rsvp-confirmation-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 330px; max-width: 29rem; }
+.rsvp-confirmation .eyebrow { color: #e5bf79; }
+.rsvp-confirmation h2 { margin: .25rem 0 1.2rem; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; }
+.rsvp-confirmation p { line-height: 1.6; }
+.rsvp-confirmation-date { color: #f1d8b0; font-size: .95rem; }
+.rsvp-calendar-button { margin-top: .4rem; background: #e3bc77; border-color: #e3bc77; color: #240202; text-align: center; }
+.rsvp-calendar-button:hover { background: #f2d69c; }
+.rsvp-confirmation-close { margin-top: 1.25rem; padding: .4rem 0; border: 0; background: transparent; color: #fff7ec; text-decoration: underline; text-underline-offset: .25em; }
+.rsvp-confirmation :focus-visible { outline: 3px solid #fff7ec; outline-offset: 4px; }
+@keyframes confirmation-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 40rem) {
+    .rsvp-confirmation {
+        width: calc(100% - 1.25rem);
+        max-height: calc(100dvh - 1.25rem);
+        min-height: min(540px, calc(100dvh - 1.25rem));
+        padding: clamp(1.35rem, 5vw, 2rem);
+        background-image: linear-gradient(rgba(20, 1, 1, .73), rgba(20, 1, 1, .93)), url('/images/laposter-3-dialog.jpg');
+        background-position: center 28%;
+    }
+    .rsvp-confirmation-content { min-height: 0; }
+    .rsvp-confirmation h2 { font-size: clamp(2rem, 10vw, 3rem); }
+    .rsvp-calendar-button { display: block; width: 100%; }
+}
 .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .celebrant-portrait { position: relative; max-width: 15rem; margin: 2.5rem auto 0; border: 1px solid #d9b66d; padding: .5rem; }
 .celebrant-portrait > div { overflow: hidden; aspect-ratio: 4 / 5; }
@@ -55,14 +96,14 @@ html.entrance-active { scrollbar-gutter: auto; }
     bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
     display: grid; place-items: center; width: 6rem; aspect-ratio: 1;
     border-radius: 50%; isolation: isolate;
-    box-shadow: 0 8px 28px #0008, 0 0 0 1px #d9b66d55;
+    box-shadow: 0 8px 28px #00000088, 0 0 0 1px #d9b66d55;
 }
 .music-record {
     position: absolute; inset: 0; border: 2px solid #252326; border-radius: 50%;
     background:
         conic-gradient(from 25deg, #ffffff00, #ffffff22 38deg, #ffffff00 75deg 180deg, #ffffff18 218deg, #ffffff00 255deg),
         repeating-radial-gradient(circle, #0b0a0c 0 2px, #302c30 2.5px 3px, #100e11 3.5px 5px);
-    box-shadow: inset 0 0 0 4px #080709, inset 0 0 12px #000;
+    box-shadow: inset 0 0 0 4px #080709, inset 0 0 12px #000000;
     animation: music-record-spin 4s linear infinite; animation-play-state: paused;
 }
 .music-record::before {
@@ -79,7 +120,7 @@ html.entrance-active { scrollbar-gutter: auto; }
     width: 2.75rem; height: 2.75rem; padding: 0;
     border: 1px solid #f3d69a; border-radius: 50%;
     background: radial-gradient(circle at 35% 25%, #f4dda4, #c69d50 65%, #9d7132);
-    color: #32101a; box-shadow: 0 0 0 4px #160d13, 0 2px 8px #0008;
+    color: #260202; box-shadow: 0 0 0 4px #160d13, 0 2px 8px #00000088;
     cursor: pointer; transition: filter .2s;
 }
 .music-control:hover { filter: brightness(1.15); }
@@ -105,4 +146,379 @@ html.entrance-active { scrollbar-gutter: auto; }
     /* Keep the requested playback indicator, with a gentler rotation. */
     .music-record { animation-duration: 12s; }
     .reveal { opacity: 1; transform: none; }
+}
+
+/* Lady Ann's Vogue poster sets the envelope scene; the veil keeps the invitation legible. */
+.entrance {
+    background-color: #150101;
+    background-image:
+        linear-gradient(90deg, rgba(16, 1, 1, .78), rgba(20, 1, 1, .59) 50%, rgba(14, 3, 9, .72)),
+        url('/images/213.png');
+    background-size: cover;
+    background-position: center, center top;
+    background-repeat: no-repeat;
+}
+.entrance-frame {
+    background: linear-gradient(115deg, rgba(20, 1, 1, .50), rgba(20, 1, 1, .32));
+    box-shadow: 0 20px 65px rgba(10, 1, 7, .26);
+}
+.entrance h1, .entrance .entrance-sub, .entrance .opening-hint {
+    text-shadow: 0 2px 14px rgba(12, 1, 6, .8);
+}
+.entrance .envelope {
+    box-shadow: 0 30px 54px rgba(7, 1, 5, .88), 0 0 0 1px rgba(232, 195, 123, .65), 0 0 45px rgba(217, 182, 109, .2);
+}
+@media (max-width: 768px) {
+    .entrance {
+        background-image:
+            linear-gradient(rgba(16, 1, 1, .75), rgba(17, 1, 1, .70)),
+            url('/images/213.png');
+        background-position: center, 53% top;
+    }
+    .entrance-frame { background: rgba(18, 1, 1, .30); }
+}
+
+/* Full Lady Ann artwork: preserve the entire Coming Soon lettering below the countdown. */
+.countdown-section {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: max(100svh, 52.5vw);
+    background-color: #190101;
+    background-image:
+        linear-gradient(to bottom, rgba(16, 1, 1, .80) 0%, rgba(16, 1, 1, .66) 42%, rgba(16, 1, 1, .20) 68%, rgba(16, 1, 1, .24) 100%),
+        url('/images/ladyann-countdown.jpg');
+    background-size: 100% 100%, 100% auto;
+    background-position: center, center bottom;
+    background-repeat: no-repeat;
+}
+.countdown-stage {
+    width: 100%;
+    flex: 1 0 auto;
+    align-items: start;
+    padding-top: clamp(4rem, 8vh, 7rem);
+    padding-bottom: clamp(17rem, 38vh, 24rem);
+}
+.countdown-marquee {
+    background: linear-gradient(135deg, rgba(21, 1, 1, .92), rgba(28, 1, 1, .87));
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .38);
+}
+.countdown-full-image { display: none; }
+.countdown-section .party-ribbon { margin-top: auto; }
+@media (max-width: 768px) {
+    .countdown-section {
+        min-height: 100svh;
+        background-image:
+            linear-gradient(rgba(16, 1, 1, .80), rgba(16, 1, 1, .75)),
+            url('/images/ladyann-countdown.jpg');
+        background-size: cover;
+        background-position: center, 60% center;
+    }
+    .countdown-stage {
+        flex: 0 0 auto;
+        padding-top: 3.5rem;
+        padding-bottom: 1.5rem;
+    }
+    .countdown-marquee { background: rgba(20, 1, 1, .91); }
+    .countdown-full-image {
+        display: block;
+        width: min(calc(100% - 2rem), 700px);
+        margin: 0 auto 1.5rem;
+        border: 1px solid rgba(217, 182, 109, .75);
+        box-shadow: 0 18px 38px rgba(0, 0, 0, .35);
+    }
+    .countdown-full-image img { display: block; width: 100%; height: auto; }
+}
+
+@media (max-width: 480px) {
+    .countdown-marquee .countdown {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .countdown-marquee .countdown > div,
+    .countdown-marquee .countdown > div:first-child {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* Save the Date uses the brighter Lady Ann collage, with a dark veil for readable copy. */
+.details-section {
+    background-color: #140101;
+    background-image:
+        linear-gradient(90deg, rgba(17, 1, 1, .83), rgba(17, 1, 1, .64) 48%, rgba(17, 1, 1, .43)),
+        url('/images/2-background.jpg');
+    background-size: cover;
+    background-position: center, center 43%;
+    background-repeat: no-repeat;
+    isolation: isolate;
+}
+.details-section .details-heading, .details-section .event-ticket { position: relative; z-index: 1; }
+.details-heading { color: #fff8ef; text-shadow: 0 2px 12px rgba(0, 0, 0, .45); }
+.details-heading .eyebrow { color: #edc77f; }
+.details-heading .script { color: #ffffff; }
+.details-heading .big-sparkle { color: #e5bd73; }
+.details-title-line { display: block; }
+.js .details-heading > * { transition: opacity .9s ease, filter .9s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+.js .details-section:not(.visible) .details-heading > * { opacity: 0; filter: blur(5px); transform: translateY(1.6rem); }
+.js .details-heading .eyebrow { transition-delay: .12s; }
+.js .details-heading h2 { transition-delay: .28s !important; }
+.js .details-heading .script { transition-delay: .72s !important; }
+.js .details-title-line { clip-path: inset(0 100% 0 0); transform: translateX(-1.3rem); transition: clip-path 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: .32s; }
+.js .details-title-line + .details-title-line { clip-path: inset(0 0 0 100%); transform: translateX(1.3rem); transition-delay: .56s; }
+.js .details-section.visible .details-title-line { clip-path: inset(0); transform: none; }
+.js .details-section .event-ticket { transition: opacity 1s .38s, transform 1s .38s cubic-bezier(.2, .7, .2, 1), rotate .5s, box-shadow .5s; }
+.js .details-section:not(.visible) .event-ticket { opacity: 0; transform: translateX(2rem); }
+.rsvp-glitter.details-glitter { background: radial-gradient(ellipse at 50% 0, rgba(247, 208, 126, .19), transparent 58%); }
+.rsvp-glitter.details-glitter::before { opacity: .72; filter: brightness(1.5); }
+.rsvp-glitter.details-glitter i { background: #f4d18c; box-shadow: 0 0 6px #fff2c2, 0 0 15px rgba(240, 191, 106, .76); }
+.rsvp-glitter.details-glitter i:nth-child(7n) { background: #ffe1a3; }
+.details-section:not(.visible) .details-glitter i { animation-play-state: paused; }
+@media (max-width: 768px) {
+    .details-section {
+        background-image:
+            linear-gradient(rgba(17, 1, 1, .79), rgba(17, 1, 1, .66)),
+            url('/images/2-background.jpg');
+        background-position: center, center 30%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js .details-title-line, .js .details-title-line + .details-title-line { clip-path: none; transform: none; transition: none; }
+    .js .details-section:not(.visible) .event-ticket, .js .details-section:not(.visible) .details-heading > * { opacity: 1; filter: none; transform: none; }
+}
+
+/* Match the main invitation stage to Lady Ann's portrait collage. */
+.hero {
+    background-color: #190101;
+    background-image:
+        linear-gradient(to bottom, rgba(16, 1, 1, .50), rgba(16, 1, 1, .64)),
+        url('/images/3-background.jpg');
+    background-size: cover;
+    background-position: center, center 38%;
+    background-repeat: no-repeat;
+}
+.hero-caption { text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
+.hero > .invitation-card, .hero > .hero-caption, .hero > .celebrant-portrait { z-index: 1; }
+.rsvp-glitter.hero-glitter { background: radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, .16), transparent 58%); }
+.rsvp-glitter.hero-glitter::before {
+    opacity: .7;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, .65) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(221, 225, 232, .63) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(255, 255, 255, .7) 0 1px, transparent 2px);
+}
+.rsvp-glitter.hero-glitter i { background: #ffffff; box-shadow: 0 0 6px #f0f2f6, 0 0 15px rgba(255, 255, 255, .75); }
+.rsvp-glitter.hero-glitter i:nth-child(7n) { background: #e0e3e9; }
+.hero:not(.hero-ready) .hero-glitter i { animation-play-state: paused; }
+/* Reveal the card's copy in the order a guest reads it. Keep the age's gold shimmer intact. */
+.js .hero.hero-ready .invitation-card.visible > :is(.eyebrow, .celebrant, .milestone-heading, .date-line, .hero-venue) {
+    animation: hero-copy-enter .9s cubic-bezier(.2, .7, .2, 1) both;
+}
+.js .hero.hero-ready .invitation-card.visible > .eyebrow:first-of-type { animation-delay: .2s; }
+.js .hero.hero-ready .invitation-card.visible > .celebrant { animation-delay: .4s; }
+.js .hero.hero-ready .invitation-card.visible > .milestone-heading { animation-delay: .62s; }
+.js .hero.hero-ready .invitation-card.visible > .date-line { animation-delay: .86s; }
+.js .hero.hero-ready .invitation-card.visible > .hero-venue { animation-delay: 1.07s; }
+.js .hero.hero-ready .invitation-card.visible > .hero-edition { animation-delay: 1.23s; }
+@keyframes hero-copy-enter {
+    from { opacity: 0; transform: translateY(18px); filter: blur(5px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js .hero.hero-ready .invitation-card.visible > :is(.eyebrow, .celebrant, .milestone-heading, .date-line, .hero-venue) {
+        opacity: 1;
+        transform: none;
+        filter: none;
+    }
+}
+@media (max-width: 768px) {
+    .hero {
+        background-image:
+            linear-gradient(to bottom, rgba(16, 1, 1, .66), rgba(16, 1, 1, .72)),
+            url('/images/3-background.jpg');
+        background-size: cover;
+        background-position: center, center top;
+    }
+}
+
+/* The portrait bridges the RSVP invitation and the form without cropping the cutout. */
+.rsvp-section {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: 1rem;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    column-gap: clamp(2rem, 4vw, 4rem);
+    background-image: radial-gradient(ellipse at 49% 67%, rgba(217, 182, 109, .22), transparent 32%);
+    border-block: 1px solid rgba(185, 136, 72, .38);
+}
+.rsvp-glitter {
+    position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 0, rgba(216, 172, 94, .16), transparent 58%);
+    mask-image: linear-gradient(to bottom, #000000 0%, #000000 42%, transparent 96%);
+}
+.rsvp-glitter::before {
+    content: ""; position: absolute; inset: 0; opacity: .55;
+    background-image:
+        radial-gradient(circle, rgba(151, 97, 37, .5) 0 1px, transparent 2px),
+        radial-gradient(circle, rgba(194, 139, 66, .52) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle, rgba(229, 187, 107, .65) 0 1px, transparent 2px);
+    background-size: 47px 53px, 83px 67px, 121px 93px;
+    background-position: 0 0, 29px 18px, 73px 41px;
+    mask-image: linear-gradient(to bottom, #000000, transparent 60%);
+}
+.rsvp-glitter i {
+    position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size);
+    border-radius: 50%; background: #b98843; box-shadow: 0 0 5px #f4d99f, 0 0 11px rgba(177, 119, 45, .5);
+    opacity: 0; animation: rsvp-glitter-fall var(--duration) var(--delay) linear infinite;
+}
+.rsvp-glitter i:nth-child(7n) {
+    width: calc(var(--size) * 3); height: calc(var(--size) * 3); border-radius: 0;
+    clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+    background: #d6a75b;
+}
+.rsvp-section:not(.visible) .rsvp-glitter i { animation-play-state: paused; }
+@keyframes rsvp-glitter-fall {
+    0% { opacity: 0; transform: translate3d(0, -4rem, 0) rotate(0); }
+    18% { opacity: .85; }
+    72% { opacity: .55; }
+    100% { opacity: 0; transform: translate3d(var(--drift), var(--fall), 0) rotate(45deg); }
+}
+.rsvp-intro, .rsvp-card { position: relative; z-index: 1; }
+.rsvp-photo { position: relative; isolation: isolate; z-index: 2; min-width: 0; margin: 0; padding-bottom: 3.3rem; align-self: end; }
+.rsvp-photo::before {
+    content: ""; position: absolute; z-index: -1; inset: 12% -18% 16%; pointer-events: none;
+    background: radial-gradient(ellipse, rgba(255, 255, 255, .64), rgba(255, 255, 255, .15) 46%, transparent 72%);
+}
+.rsvp-photo img { position: relative; z-index: 2; display: block; width: 100%; height: auto; max-height: 40rem; object-fit: contain; filter: drop-shadow(0 16px 16px rgba(41, 2, 2, .25)); }
+.rsvp-podium {
+    position: absolute; z-index: 1; left: -8%; right: -8%; bottom: .15rem; height: 3.5rem;
+    filter: drop-shadow(0 16px 13px rgba(44, 2, 2, .25)); pointer-events: none;
+}
+.rsvp-podium::before {
+    content: ""; position: absolute; z-index: 2; inset: -.18rem 1% auto; height: 1.2rem;
+    transform: perspective(12rem) rotateX(55deg); transform-origin: bottom;
+    border: 1px solid rgba(255, 255, 255, .9); border-radius: .25rem;
+    background: linear-gradient(110deg, rgba(255, 255, 255,.78), rgba(255, 255, 255,.28) 25%, rgba(255, 255, 255,.12) 52%, rgba(243, 251, 253,.7));
+    box-shadow: inset 0 1px 5px rgba(255, 255, 255,.9), 0 0 11px rgba(255, 255, 255,.5);
+}
+.rsvp-podium::after {
+    content: ""; position: absolute; inset: .48rem 2% 0;
+    border: 1px solid rgba(245, 253, 255, .8); border-top-color: rgba(255, 255, 255,.95); border-bottom-color: rgba(217, 182, 109, .55);
+    border-radius: .12rem;
+    background: linear-gradient(105deg, rgba(255, 255, 255,.56), rgba(255, 255, 255,.16) 18%, rgba(255, 255, 255,.06) 56%, rgba(255, 255, 255,.35) 88%, rgba(255, 255, 255,.6));
+    box-shadow: inset 6px 0 9px rgba(255, 255, 255,.25), inset -5px 0 8px rgba(255, 255, 255,.3), 0 8px 12px rgba(53, 44, 45,.08);
+}
+.rsvp-glint {
+    position: absolute; z-index: 3; color: #f4d994; font: normal 1.6rem Georgia, serif;
+    line-height: 1; pointer-events: none; text-shadow: 0 0 7px #fff8dd, 0 0 17px #dca65b;
+    animation: rsvp-glint 4.2s ease-in-out infinite;
+}
+.rsvp-glint-one { left: 3%; top: 23%; }
+.rsvp-glint-two { right: -4%; top: 43%; animation-delay: -1.4s; }
+.rsvp-glint-three { left: 13%; bottom: 22%; font-size: 1rem; animation-delay: -2.8s; }
+.js .rsvp-section .rsvp-photo { opacity: 0; transform: translateY(2rem) scale(.96); transition: opacity .8s .12s, transform 1s .12s cubic-bezier(.2, .7, .2, 1); }
+.js .rsvp-section.visible .rsvp-photo { opacity: 1; transform: none; }
+.rsvp-intro .script, .rsvp-title-line { display: block; }
+.js .rsvp-intro > * { opacity: 0; filter: blur(5px); transform: translateY(1.6rem); transition: opacity .9s ease, filter .9s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+.js .rsvp-section.visible .rsvp-intro > * { opacity: 1; filter: blur(0); transform: none; }
+.js .rsvp-intro > :nth-child(1) { transition-delay: .12s; }
+.js .rsvp-intro > :nth-child(2) { transition-delay: .25s; }
+.js .rsvp-intro > :nth-child(3) { transition-delay: .72s; }
+.js .rsvp-intro > :nth-child(4) { transition-delay: .9s; }
+.js .rsvp-title-line { clip-path: inset(0 100% 0 0); transform: translateX(-1.4rem); transition: clip-path 1s cubic-bezier(.2, .7, .2, 1), transform 1s cubic-bezier(.2, .7, .2, 1); transition-delay: .28s; }
+.js .rsvp-title-line + .rsvp-title-line { clip-path: inset(0 0 0 100%); transform: translateX(1.4rem); transition-delay: .53s; }
+.js .rsvp-section.visible .rsvp-title-line { clip-path: inset(0); transform: none; }
+.js .rsvp-section:not(.visible) .rsvp-glint { animation-play-state: paused; }
+@keyframes rsvp-glint { 0%, 100% { opacity: .3; transform: scale(.8) rotate(-8deg); } 50% { opacity: 1; transform: scale(1.2) rotate(10deg); } }
+.rsvp-card { min-width: 0; }
+@media (min-width: 1200px) {
+    .rsvp-section { grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr); gap: clamp(2rem, 6vw, 7rem); }
+    .rsvp-intro, .rsvp-photo, .rsvp-card { grid-row: 1; }
+    .rsvp-intro { grid-column: 1; }
+    .rsvp-photo { grid-column: 2; width: calc(100% + 2rem); margin-left: .75rem; margin-right: -2.75rem; }
+    .rsvp-card { grid-column: 2; }
+}
+@media (min-width: 769px) and (max-width: 1199px) {
+    .rsvp-intro { grid-column: 1; grid-row: 1; }
+    .rsvp-photo { grid-column: 1; grid-row: 2; width: min(100%, 21rem); justify-self: end; margin-right: -1.5rem; }
+    .rsvp-card { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 768px) {
+    .rsvp-section { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-bottom: 1.5rem; }
+    .rsvp-photo { width: min(70vw, 20rem); justify-self: end; margin-right: .25rem; }
+    .rsvp-glitter i:nth-child(n+25) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .js .rsvp-section .rsvp-photo { opacity: 1; transform: none; transition: none; }
+    .js .rsvp-intro > * { opacity: 1; filter: none; transform: none; transition: none; }
+    .js .rsvp-title-line, .js .rsvp-title-line + .rsvp-title-line { clip-path: none; transform: none; transition: none; }
+    .rsvp-glint { animation: none; opacity: .7; }
+    .rsvp-glitter i { animation: none; opacity: .55; transform: none; }
+}
+
+/* Center the standalone countdown after removing the editorial introduction. */
+.countdown-stage {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+}
+.countdown-marquee { width: min(100%, 780px); }
+/* Complete program: no click, hover, or reveal required. */
+.program-flow{position:relative;max-width:1050px;margin:0 auto;padding:0;list-style:none}
+.program-flow::before{content:"";position:absolute;left:69px;top:30px;bottom:40px;width:1px;background:#d9b66d80}
+.program-flow-item{position:relative;display:grid;grid-template-columns:140px minmax(0,1fr);gap:2rem;padding:0 0 2rem}
+.program-flow-item:last-child{padding-bottom:0}
+.program-flow-time{position:relative;align-self:start;text-align:center;padding:.65rem .5rem;background:#f6e8ca;color:#780606;font:italic 1.55rem/1.3 Georgia,serif;clip-path:polygon(7% 0,100% 0,93% 100%,0 100%)}
+.program-flow-item:nth-child(even) .program-flow-time{background:#d9b66d}
+.program-flow-body{padding:.35rem 0 1.8rem;border-bottom:1px solid #d9b66d60}
+.program-flow-item:last-child .program-flow-body{border-bottom:0;padding-bottom:0}
+.program-flow-body h3{margin:0 0 .85rem;color:#f3d59a;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(1.25rem,2.4vw,1.85rem);font-weight:600;line-height:1.3;text-transform:uppercase}
+.program-flow-body ul{margin:0;padding:0 0 0 1.25rem;list-style:disc;color:#fff}
+.program-flow-body li{padding-left:.2rem;margin:.35rem 0;font-size:1rem;line-height:1.65}
+.program-flow-body li::marker{color:#d9b66d}
+.program-flow-body .program-flow-note{list-style:none;margin-top:-.2rem;font-size:.9rem;font-style:italic;color:#efdfc5}
+@media(max-width:600px){
+.program-flow::before{left:8px;top:20px;bottom:30px}
+.program-flow-item{grid-template-columns:minmax(0,1fr);gap:.85rem;padding-left:26px;padding-bottom:1.6rem}
+.program-flow-time{justify-self:start;min-width:125px;font-size:1.25rem}
+.program-flow-body{padding-top:0}
+.program-flow-body li{font-size:.93rem}
+}
+/* Subtle, once-only entrances for the fully expanded program. */
+.js .program-text.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .65s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.js .program-text.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    .js .program-text.reveal { opacity: 1; transform: none; transition: none; }
+}
+@media print {
+    .js .program-text.reveal { opacity: 1; transform: none; transition: none; }
+}
+/* Editorial RSVP copy with a restrained gold ornament and staggered entrance. */
+.rsvp-editorial {align-self:center;padding-block:1.5rem;max-width:34rem}
+.rsvp-section .rsvp-editorial .eyebrow {max-width:28rem;color:#e4c481;font-size:.72rem;line-height:1.8;letter-spacing:.22em;margin:0 0 1.2rem}
+.rsvp-copy-ornament {display:flex;align-items:center;gap:.7rem;width:9rem;color:#e6c784;font-size:.9rem;margin-bottom:1.6rem}
+.rsvp-copy-ornament i {height:1px;flex:1;background:linear-gradient(90deg,#d9b66d,transparent)}
+.rsvp-copy-ornament i:first-child {transform:rotate(180deg)}
+.rsvp-editorial .rsvp-copy-title {margin:0 0 1.4rem;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(2.1rem,3.8vw,3.8rem);font-weight:400;line-height:1.15;letter-spacing:-.025em;color:#fff7e8}
+.rsvp-copy-title em {color:#e7c789;font-weight:400}
+.rsvp-editorial .rsvp-copy-note {max-width:29rem;margin:0;padding-left:1rem;border-left:1px solid #d9b66d80;font-size:.9rem;line-height:1.9;color:#efddc6}
+.rsvp-copy-note strong {font-weight:500;color:#fff7e8}
+.js .rsvp-editorial > * {filter:none;transform:translateY(18px);transition:opacity .7s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.js .rsvp-editorial > :nth-child(1) {transition-delay:.1s}
+.js .rsvp-editorial > :nth-child(2) {transition-delay:.2s}
+.js .rsvp-editorial > :nth-child(3) {transition-delay:.3s}
+.js .rsvp-editorial > :nth-child(4) {transition-delay:.45s}
+@media(max-width:768px) {
+ .rsvp-editorial {padding-block:.5rem 1rem;max-width:100%}
+ .rsvp-editorial .rsvp-copy-title {font-size:clamp(2rem,7vw,3.2rem)}
+ .rsvp-copy-break {display:none}
+}
+@media(prefers-reduced-motion:reduce) {
+ .js .rsvp-editorial > * {opacity:1;filter:none;transform:none;transition:none}
+}
+@media print {
+ .js .rsvp-editorial > * {opacity:1;filter:none;transform:none;transition:none}
 }

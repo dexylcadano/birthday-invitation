@@ -1,4 +1,3 @@
-import { enhanceDiscoBalls } from './invitation-disco';
 import { createMusicPlayer } from './invitation-music';
 import './invitation-effects';
 
@@ -26,8 +25,11 @@ function revealInvitation(focus = true) {
 document.documentElement.classList.add('js');
 if (hasFeedback) {
     revealInvitation(false);
+    const confirmation = document.querySelector('#rsvp-confirmation');
     const feedback = document.querySelector('.form-notice');
-    if (feedback) {
+    if (confirmation && typeof confirmation.showModal === 'function') {
+        requestAnimationFrame(() => confirmation.showModal());
+    } else if (feedback) {
         feedback.tabIndex = -1;
         requestAnimationFrame(() => {
             feedback.scrollIntoView({ block: 'center' });
@@ -46,7 +48,7 @@ openButton.addEventListener('click', () => {
     music.play();
     openButton.classList.add('opening');
     openButton.setAttribute('aria-label', 'Opening your invitation');
-    setTimeout(revealInvitation, reduced.matches ? 0 : 2100);
+    setTimeout(revealInvitation, reduced.matches ? 0 : 3300);
 });
 document.querySelector('.skip').addEventListener('click', () => {
     opening = true;
@@ -54,6 +56,10 @@ document.querySelector('.skip').addEventListener('click', () => {
     revealInvitation();
 });
 
+// Reveal each program text element once as it enters the viewport.
+document.querySelectorAll('.program-heading > *, .program-flow-time, .program-flow-body h3, .program-flow-body li').forEach(element => {
+    element.classList.add('reveal', 'program-text');
+});
 const reveals = document.querySelectorAll('.reveal');
 if (reduced.matches || !('IntersectionObserver' in window)) {
     reveals.forEach(element => element.classList.add('visible'));
@@ -96,8 +102,6 @@ document.addEventListener('visibilitychange', () => {
         timer = setInterval(updateCountdown, 1000);
     }
 });
-enhanceDiscoBalls();
-
 // Keep a conventional POST: server validation and redirects remain authoritative.
 const form = document.querySelector('#rsvp-form');
 form.addEventListener('submit', () => {

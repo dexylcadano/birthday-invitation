@@ -81,7 +81,8 @@ class InvitationController extends Controller
         });
 
         return redirect()->route('invitation', array_filter(['invite' => $validated['invite_token'] ?? null]))
-            ->with('rsvp_success', 'Your RSVP is in. The host has saved your response.');
+            ->with('rsvp_success', 'Your RSVP is in. The host has saved your response.')
+            ->with('rsvp_attendance', $validated['attendance']);
     }
 
     public function unsubscribe(Guest $guest): View
