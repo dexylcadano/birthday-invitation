@@ -40,7 +40,7 @@
 <path d="M60 43 Q62 55 76 60 Q62 64 60 77 Q57 64 44 60 Q57 56 60 43Z" fill="url(#crest-gold)" stroke="#4c2914" stroke-width=".7"/>
 <path d="M43 99 Q60 89 77 99" fill="none" stroke="#bd874f" stroke-width="1"/></g>
 </svg></span></button>
-<p class="opening-hint">Click the envelope to open your invitation.</p><div class="entrance-glitter" aria-hidden="true"></div><p class="eyebrow small">{{ strtoupper($eventDate->format('F d, Y')) }} · DISCO GLAMOUR</p></div></section>
+<p class="opening-hint">Click the envelope to open your invitation.</p><div class="entrance-glitter" aria-hidden="true"></div><p class="eyebrow small">FIFTY. FEARLESS. ICONIC</p></div></section>
 <main id="invitation" tabindex="-1">
 <section class="hero relative isolate overflow-hidden text-center">
 <div class="hero-side" aria-hidden="true"><span>LET'S MAKE</span><span>MEMORIES</span></div>
@@ -59,20 +59,22 @@
 </div>
 <div class="date-line"><span>{{ strtoupper($eventDate->format('F')) }}</span><strong>{{ $eventDate->format('d') }}</strong><span>{{ $eventDate->format('Y') }}</span></div>
 <p class="hero-venue">{{ $event->venue_name }} · {{ $event->venue_address }}</p>
-<p class="eyebrow hero-edition">{{ $event->title }}</p>
+
 <svg class="card-ornament ornament-bottom" viewBox="0 0 300 36" aria-hidden="true"><path d="M12 12 Q78 12 112 24 Q132 33 150 20 Q168 33 188 24 Q222 12 288 12 M95 12 Q130 9 150 20 Q170 9 205 12" fill="none" stroke="currentColor"/><path d="M150 8 L155 15 L150 22 L145 15Z" fill="currentColor"/></svg>
 <div class="card-glitter" aria-hidden="true"></div>
 </article>
 @if($event->hero_image)
 <figure class="celebrant-portrait"><div><img src="{{ asset('storage/'.$event->hero_image) }}" alt="{{ $event->hero_image_alt ?: $event->celebrant_name }}" style="object-position: {{ $event->portrait_x }}% {{ $event->portrait_y }}%; transform: scale({{ $event->portrait_scale }});"></div></figure>
 @endif
-<div class="hero-caption"><span class="script">{{ $event->headline ?: "You're on the list." }}</span><p>{{ $event->description }}</p><a class="button inline-block font-semibold no-underline cursor-pointer" href="#rsvp">CONFIRM YOUR ATTENDANCE</a></div>
+<div class="hero-caption"><span class="script">{{ $event->headline ?: "You're on the list." }}</span><p>Fifty years of making statements, breaking boundaries, and living life unapologetically.</p>
+<p>Tonight, we celebrate a woman who was never meant to blend in, but always born to stand out.</p>
+<p>An evening of glamour, music, laughter, and unforgettable moments awaits.</p>
+<p>Because darling, fifty has never looked this fabulous!</p></div>
 </section>
 <section class="countdown-section reveal" aria-labelledby="countdown-title">
 <div class="countdown-stage grid grid-cols-1 items-center gap-12">
-<div class="countdown-marquee"><p class="eyebrow" id="countdown-title">NEXT STOP: THE DANCE FLOOR</p><div id="countdown" class="countdown flex justify-center" data-target="{{ $eventDate->toIso8601String() }}" data-timezone="{{ $event->timezone }}"><div><strong id="days">—</strong><span>DAYS</span></div><div data-clock><strong id="hours">—</strong><span>HOURS</span></div><div data-clock><strong id="minutes">—</strong><span>MINUTES</span></div><div data-clock><strong id="seconds">—</strong><span>SECONDS</span></div></div><p id="countdown-note" class="muted">{{ $eventDate->format('F j, Y · g:i A') }} · {{ $event->timezone }}</p></div>
+<div class="countdown-marquee"><p class="eyebrow" id="countdown-title">NEXT STOP: THE DANCE FLOOR</p><div id="countdown" class="countdown flex justify-center" data-target="{{ $eventDate->toIso8601String() }}" data-timezone="{{ $event->timezone }}"><div><strong id="days">—</strong><span>DAYS</span></div><div data-clock><strong id="hours">—</strong><span>HOURS</span></div><div data-clock><strong id="minutes">—</strong><span>MINUTES</span></div><div data-clock><strong id="seconds">—</strong><span>SECONDS</span></div></div><p id="countdown-note" class="muted">{{ $eventDate->format('F j, Y · g:i A') }}</p></div>
 </div>
-<figure class="countdown-full-image"><img src="{{ asset('images/ladyann-countdown.jpg') }}" alt="Lady Ann portrait with the words Coming Soon." width="2200" height="1155" loading="lazy" decoding="async"></figure>
 <div class="party-ribbon" aria-hidden="true"><div><span>MUSIC &nbsp; ✦ &nbsp; MEMORIES &nbsp; ✦ &nbsp; A LITTLE DRAMA &nbsp; ✦ &nbsp; A LOT OF GLAMOUR &nbsp; ✦ &nbsp; </span><span>MUSIC &nbsp; ✦ &nbsp; MEMORIES &nbsp; ✦ &nbsp; A LITTLE DRAMA &nbsp; ✦ &nbsp; A LOT OF GLAMOUR &nbsp; ✦ &nbsp; </span></div></div>
 </section>
 <section class="details-section section-pad reveal grid grid-cols-1 tablet:grid-cols-2 items-center gap-8 tablet:gap-16" aria-labelledby="details-title">
@@ -81,15 +83,36 @@
 <i style="--x: {{ 2 + (($spark * 47) % 96) }}%; --y: {{ ($spark * 31) % 68 }}%; --size: {{ 2 + ($spark % 4) }}px; --delay: -{{ ($spark * 7) % 13 }}s; --duration: {{ 9 + ($spark % 6) }}s; --drift: {{ (($spark * 19) % 55) - 27 }}px; --fall: {{ 18 + (($spark * 13) % 20) }}rem"></i>
 @endfor
 </div>
-<div class="details-heading"><p class="eyebrow">SAVE THE DATE</p><h2 id="details-title"><span class="details-title-line">Meet us under</span><span class="details-title-line">the <em>disco lights.</em></span></h2><p class="script">This is your moment.</p><span class="big-sparkle" aria-hidden="true">✧</span></div>
-<div class="event-ticket relative min-w-0"><div class="ticket-header flex items-center justify-between gap-4"><span>YOUR NIGHT TO REMEMBER</span><span aria-hidden="true">✦</span></div><dl class="event-details"><div><dt>THE DATE</dt><dd>{{ $eventDate->format('F d, Y') }}</dd></div><div><dt>THE TIME</dt><dd>{{ $eventDate->format('g:i A') }} · {{ $event->timezone }}</dd></div><div><dt>THE PLACE</dt><dd>{{ $event->venue_name }}<small>{{ $event->venue_address }}</small></dd></div>@if($event->maps_url && preg_match('~^https?://~i', $event->maps_url))<div><dt>FIND US</dt><dd><a href="{{ $event->maps_url }}" target="_blank" rel="noopener noreferrer">View venue location</a></dd></div>@endif</dl><div class="ticket-footer flex items-center justify-between gap-4"><span class="ticket-barcode" aria-hidden="true"></span><span>LET'S MAKE MEMORIES</span></div></div>
+<div class="details-heading"><p class="eyebrow">SAVE THE DATE</p><h2 id="details-title"><span class="details-title-line">This is Lady Ann's Moment.</span><span class="details-title-line"> <em>Everyone's Celebration</em></span></h2><span class="big-sparkle" aria-hidden="true">✧</span></div>
+<div class="event-ticket relative min-w-0"><div class="ticket-header flex items-center justify-between gap-4"><span>YOUR NIGHT TO REMEMBER</span><span aria-hidden="true">✦</span></div><dl class="event-details"><div><dt>THE DATE</dt><dd>{{ $eventDate->format('F d, Y') }}</dd></div><div><dt>THE TIME</dt><dd>{{ $eventDate->format('g:i A') }}</dd></div><div><dt>THE PLACE</dt><dd>{{ $event->venue_name }}<small>{{ $event->venue_address }}</small></dd></div>@if($event->maps_url && preg_match('~^https?://~i', $event->maps_url))<div><dt>FIND US</dt><dd><a href="{{ $event->maps_url }}" target="_blank" rel="noopener noreferrer">View venue location</a></dd></div>@endif</dl><div class="ticket-footer flex items-center justify-between gap-4"><span class="ticket-barcode" aria-hidden="true"></span><span>LET'S MAKE MEMORIES</span></div></div>
+</section>
+<style>
+.program-flow::before{display:none}.dress-section{position:relative;overflow:hidden}.section-glitter{z-index:1}
+.dress-section{background:radial-gradient(ellipse at 75% 20%,#79121a 0%,#43050b 58%,#260307 100%);padding:clamp(4rem,8vw,8rem) 6%;color:#fff8ef}.dress-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,4vw,4rem);align-items:center}.dress-copy .eyebrow{color:#e4bd70;letter-spacing:.2em}.dress-copy h2{font-family:var(--font-display,serif);font-size:clamp(2.5rem,5vw,5rem);line-height:1.05;margin:1rem 0 1.5rem}.dress-copy h2 em{color:#e6c27a}.dress-copy p{font-size:1.05rem;line-height:1.75;max-width:38rem}.dress-award{border-block:1px solid #c69a51;padding:1.3rem 0;margin:1.8rem 0}.dress-award h3{color:#e6c27a;letter-spacing:.14em;font-size:1rem;margin:0 0 .5rem}.dress-award p{margin:0}.dress-poster{margin:0;padding:0;border:0;background:transparent;box-shadow:none}.dress-poster img{display:block;width:100%;height:auto}.dress-poster figcaption{text-align:center;color:#e6c27a;font-size:.78rem;letter-spacing:.17em;text-transform:uppercase;padding:1rem .5rem .4rem}@media(max-width:767px){.dress-inner{grid-template-columns:1fr}.dress-poster{max-width:450px;width:100%;justify-self:center}.dress-section{padding:4rem 6%}.dress-poster{width:calc(100% + 8vw);max-width:none;margin-inline:-4vw;padding:0}.dress-poster figcaption{font-size:.75rem}}
+</style>
+<section class="dress-section reveal" aria-labelledby="dress-title">
+<div class="rsvp-glitter section-glitter" aria-hidden="true">
+@for ($spark = 0; $spark < 48; $spark++)
+<i style="--x: {{ 2 + (($spark * 47) % 96) }}%; --y: {{ ($spark * 31) % 68 }}%; --size: {{ 2 + ($spark % 4) }}px; --delay: -{{ ($spark * 7) % 13 }}s; --duration: {{ 9 + ($spark % 6) }}s; --drift: {{ (($spark * 19) % 55) - 27 }}px; --fall: {{ 18 + (($spark * 13) % 20) }}rem"></i>
+@endfor
+</div>
+<div class="dress-inner"><div class="dress-copy"><p class="eyebrow">DRESS CODE · RETRO PARTY</p><h2 id="dress-title">The celebration <em>doesn’t end there!</em></h2>
+<p>Get ready for an exciting evening filled with <strong>Raffles, Games &amp; Fabulous Prizes!</strong></p>
+<p>And there’s more…</p><div class="dress-award"><h3>✦ BEST DRESSED AWARD</h3><p>One distinguished gentleman and one elegant lady will take home the spotlight!</p></div>
+<p>So dress to impress, bring your festive spirit, and get ready for a night of surprises, fun, and unforgettable moments!</p></div>
+<figure class="dress-poster"><a href="/images/Neon%20Madonna%20Retro%20Party%20Poster.png" target="_blank" rel="noopener noreferrer" aria-label="Open dress code poster full size"><img src="/images/Neon%20Madonna%20Retro%20Party%20Poster.png" alt="Neon Madonna retro party dress-code inspiration"></a><figcaption>Dress to impress · Tap image to enlarge</figcaption></figure></div>
 </section>
 <section id="program" class="program-section section-pad relative overflow-hidden" aria-labelledby="program-title">
+<div class="rsvp-glitter section-glitter" aria-hidden="true">
+@for ($spark = 0; $spark < 48; $spark++)
+<i style="--x: {{ 2 + (($spark * 47) % 96) }}%; --y: {{ ($spark * 31) % 68 }}%; --size: {{ 2 + ($spark % 4) }}px; --delay: -{{ ($spark * 7) % 13 }}s; --duration: {{ 9 + ($spark % 6) }}s; --drift: {{ (($spark * 19) % 55) - 27 }}px; --fall: {{ 18 + (($spark * 13) % 20) }}rem"></i>
+@endfor
+</div>
 <header class="program-heading text-center">
 <p class="eyebrow">{{ strtoupper($event->celebrant_name) }} · THE BIRTHDAY CELEBRATION</p>
 <h2 id="program-title">Program <em>flow.</em></h2>
 <p class="script">One unforgettable night.</p>
-<p class="program-intro">{{ $eventDate->format('F d, Y') }} · All times {{ $event->timezone }}</p>
+<p class="program-intro">{{ $eventDate->format('F d, Y') }}</p>
 </header>
 <ol class="program-flow">
 @foreach($event->programItems as $item)
@@ -118,7 +141,7 @@
 @if($guest)
 <p class="rsvp-copy-note">This invitation was prepared for <strong>{{ $guest->full_name }}</strong>.</p>
 @else
-<p class="rsvp-copy-note">Submit again with the same email<br class="rsvp-copy-break"> to update your RSVP.</p>
+<p class="rsvp-copy-note">Submit again with the same cellphone number to update your RSVP.</p>
 @endif
 </div>
 @include('invitation.rsvp')
@@ -132,7 +155,7 @@
 <h2 id="rsvp-confirmation-title">Thank you for responding!</h2>
 <p id="rsvp-confirmation-message">{{ session('rsvp_attendance') === 'attending' ? 'We look forward to seeing you at the celebration.' : 'We appreciate you letting us know. You will be missed!' }}</p>
 @if(session('rsvp_attendance') === 'attending')
-<p class="rsvp-confirmation-date">{{ $eventDate->format('F j, Y · g:i A') }} · {{ $event->timezone }}</p>
+<p class="rsvp-confirmation-date">{{ $eventDate->format('F j, Y · g:i A') }}</p>
 @endif
 <form method="dialog"><button class="rsvp-confirmation-close" type="submit">Close</button></form>
 </div>

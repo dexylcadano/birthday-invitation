@@ -18,7 +18,6 @@
                     <div class="field-grid">
                         <label>Full name <input type="text" maxlength="150" name="full_name" value="{{ old('full_name', $guest?->full_name) }}" required autocomplete="name"></label>
                         <label>Cellphone number <input type="tel" maxlength="30" name="cellphone_number" value="{{ old('cellphone_number', $guest?->rsvp?->cellphone_number) }}" required autocomplete="tel" inputmode="tel" placeholder="e.g. +63 912 345 6789"></label>
-                        <label class="field-wide">Email <input type="email" maxlength="190" name="email" value="{{ old('email', $guest?->email) }}" required autocomplete="email"></label>
                     </div>
 
                     <fieldset class="choice-field">

@@ -14,6 +14,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
@@ -22,7 +23,19 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase { refreshDatabase as private refreshDatabaseAfterIsolationCheck; }
+
+    public function refreshDatabase(): void
+    {
+        $expected = 'madonna_birthday_invitation_test';
+        if (! app()->environment('testing')
+            || DB::connection()->getDatabaseName() !== $expected
+            || DB::selectOne('SELECT DATABASE() AS current_database')->current_database !== $expected) {
+            throw new \RuntimeException('Refusing to refresh a database outside the dedicated test database.');
+        }
+
+        $this->refreshDatabaseAfterIsolationCheck();
+    }
 
     public function test_imported_invitation_preserves_personalized_guest_fields(): void
     {
@@ -72,6 +85,61 @@ class ExampleTest extends TestCase
             ->assertOk()
             ->assertSee('data-rsvp-feedback="true"', false)
             ->assertSee('Your RSVP is in. The host has saved your response.');
+    }
+
+    public function test_attending_rsvp_opens_confirmation_without_calendar_button(): void
+    {
+        $this->createEvent();
+
+        $this->withSession(['_token' => 'test-token'])->followingRedirects()->post(route('rsvp.store'), [
+            '_token' => 'test-token',
+            'full_name' => 'Jamie Rivera',
+            'cellphone_number' => '+63 912 345 6789',
+            'email' => 'jamie@example.com',
+            'attendance' => 'attending',
+        ])->assertOk()
+            ->assertSee('id="rsvp-confirmation"', false)
+            ->assertSee('We look forward to seeing you at the celebration.')
+            ->assertDontSee('Add to Google Calendar')
+            ->assertDontSee('calendar.google.com')
+            ->assertDontSee('jamie%40example.com');
+
+        $this->assertDatabaseHas('rsvps', ['email' => 'jamie@example.com', 'attendance' => 'attending']);
+    }
+
+    public function test_declining_rsvp_has_a_distinct_confirmation_without_calendar_button(): void
+    {
+        $this->createEvent();
+
+        $this->withSession(['_token' => 'test-token'])->followingRedirects()->post(route('rsvp.store'), [
+            '_token' => 'test-token',
+            'full_name' => 'Jamie Rivera',
+            'cellphone_number' => '+63 912 345 6789',
+            'email' => 'jamie@example.com',
+            'attendance' => 'declined',
+        ])->assertOk()
+            ->assertSee('id="rsvp-confirmation"', false)
+            ->assertSee('We appreciate you letting us know. You will be missed!')
+            ->assertDontSee('Add to Google Calendar');
+
+        $this->assertDatabaseHas('rsvps', ['email' => 'jamie@example.com', 'attendance' => 'declined']);
+    }
+
+    public function test_validation_error_does_not_show_confirmation_dialog(): void
+    {
+        $this->createEvent();
+
+        $this->withSession(['_token' => 'test-token'])->followingRedirects()->post(route('rsvp.store'), [
+            '_token' => 'test-token',
+            'full_name' => 'Jamie Rivera',
+            'cellphone_number' => '+63 912 345 6789',
+            'email' => 'not-an-email',
+            'attendance' => 'attending',
+        ])->assertOk()
+            ->assertDontSee('id="rsvp-confirmation"', false)
+            ->assertSee('Please check your response.');
+
+        $this->assertDatabaseCount('rsvps', 0);
     }
 
     public function test_email_sender_name_uses_the_configured_celebrant(): void
@@ -460,6 +528,16 @@ class ExampleTest extends TestCase
         Storage::disk('public')->assertMissing('celebrants/old.jpg');
     }
 
+    public function test_rsvp_can_be_submitted_and_updated_by_cellphone_without_email(): void
+    {
+        $this->createEvent();
+        $this->get(route('invitation'))->assertOk()->assertDontSee('name="email"', false);
+        $data = ['full_name' => 'Jamie Rivera', 'cellphone_number' => '+63 912 345 6789', 'attendance' => 'attending'];
+        $this->post(route('rsvp.store'), $data)->assertSessionHasNoErrors();
+        $this->post(route('rsvp.store'), array_merge($data, ['attendance' => 'declined']))->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('rsvps', 1);
+        $this->assertDatabaseHas('rsvps', ['cellphone_number' => '+63 912 345 6789', 'attendance' => 'declined']);
+    }
     private function createEvent(string $eventAt = '2027-02-14 18:30:00'): Event
     {
         return Event::query()->create([

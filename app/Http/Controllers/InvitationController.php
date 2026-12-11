@@ -43,7 +43,6 @@ class InvitationController extends Controller
         $validated = $request->validate([
             'full_name' => ['required', 'string', 'max:150'],
             'cellphone_number' => ['required', 'string', 'max:30', 'regex:/^[0-9+().\-\s]{7,30}$/'],
-            'email' => ['required', 'email:rfc', 'max:190'],
             'attendance' => ['required', Rule::in(['attending', 'declined'])],
             'invite_token' => ['nullable', 'string', 'max:64'],
             'website' => ['nullable', 'size:0'],
@@ -61,20 +60,16 @@ class InvitationController extends Controller
                     ->first();
             }
 
-            $email = strtolower($guest?->email ?? $validated['email']);
-            $guest ??= Guest::query()->firstOrCreate(
-                ['event_id' => $event->id, 'email' => $email],
-                ['full_name' => $validated['full_name']],
-            );
-
-            $guest->update(['full_name' => $validated['full_name']]);
-
+            $lookup = $guest
+                ? ['event_id' => $event->id, 'guest_id' => $guest->id]
+                : ['event_id' => $event->id, 'guest_id' => null, 'cellphone_number' => $validated['cellphone_number']];
+            if ($guest) $guest->update(['full_name' => $validated['full_name']]);
             $rsvp = Rsvp::query()->updateOrCreate(
-                ['event_id' => $event->id, 'guest_id' => $guest->id],
+                $lookup,
                 [
                     'full_name' => $validated['full_name'],
                     'cellphone_number' => $validated['cellphone_number'],
-                    'email' => $email,
+                    'email' => $guest?->email ?? '',
                     'attendance' => $validated['attendance'],
                 ],
             );
