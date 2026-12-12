@@ -16,7 +16,7 @@
 <span class="letter-kicker">A private invitation</span>
 <span class="letter-title">Save the date</span>
 <span class="letter-ornament" aria-hidden="true"><i></i>✦<i></i></span>
-<strong class="letter-date">{{ $eventDate->format('d') }}<span>·</span>{{ $eventDate->format('m') }}<span>·</span>{{ $eventDate->format('y') }}</strong>
+<strong class="letter-date">{{ $eventDate->format('m') }}<span>·</span>{{ $eventDate->format('d') }}<span>·</span>{{ $eventDate->format('y') }}</strong>
 <span class="letter-weekday">{{ $eventDate->format('l') }} <span aria-hidden="true">/</span> {{ $eventDate->format('F Y') }}</span>
 <span class="letter-signoff">An evening to remember</span>
 </span><span class="envelope-pocket"></span><span class="envelope-flap"></span><span class="seal"><svg class="seal-crest" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
@@ -83,7 +83,7 @@
 <i style="--x: {{ 2 + (($spark * 47) % 96) }}%; --y: {{ ($spark * 31) % 68 }}%; --size: {{ 2 + ($spark % 4) }}px; --delay: -{{ ($spark * 7) % 13 }}s; --duration: {{ 9 + ($spark % 6) }}s; --drift: {{ (($spark * 19) % 55) - 27 }}px; --fall: {{ 18 + (($spark * 13) % 20) }}rem"></i>
 @endfor
 </div>
-<div class="details-heading"><p class="eyebrow">SAVE THE DATE</p><h2 id="details-title"><span class="details-title-line">This is Lady Ann's Moment.</span><span class="details-title-line"> <em>Everyone's Celebration</em></span></h2><span class="big-sparkle" aria-hidden="true">✧</span></div>
+<div class="details-heading"><p class="eyebrow">SAVE THE DATE</p><h2 id="details-title"><span class="details-title-line">Lady Ann's Moment.</span><span class="details-title-line"> <em>Everyone's Celebration</em></span></h2><span class="big-sparkle" aria-hidden="true">✧</span></div>
 <div class="event-ticket relative min-w-0"><div class="ticket-header flex items-center justify-between gap-4"><span>YOUR NIGHT TO REMEMBER</span><span aria-hidden="true">✦</span></div><dl class="event-details"><div><dt>THE DATE</dt><dd>{{ $eventDate->format('F d, Y') }}</dd></div><div><dt>THE TIME</dt><dd>{{ $eventDate->format('g:i A') }}</dd></div><div><dt>THE PLACE</dt><dd>{{ $event->venue_name }}<small>{{ $event->venue_address }}</small></dd></div>@if($event->maps_url && preg_match('~^https?://~i', $event->maps_url))<div><dt>FIND US</dt><dd><a href="{{ $event->maps_url }}" target="_blank" rel="noopener noreferrer">View venue location</a></dd></div>@endif</dl><div class="ticket-footer flex items-center justify-between gap-4"><span class="ticket-barcode" aria-hidden="true"></span><span>LET'S MAKE MEMORIES</span></div></div>
 </section>
 <style>
