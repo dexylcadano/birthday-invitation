@@ -1,8 +1,24 @@
 @php
     $eventDate = $event->event_at->copy()->timezone($event->timezone);
+    $pageTitle = $event->title . ' · ' . $event->celebrant_name;
+    $pageDescription = 'An evening of disco glamour celebrating ' . $event->celebrant_name . ' on ' . $eventDate->format('F j, Y') . '.';
+    $shareImage = asset('images/ladyann%20coming%20soon.jpg');
+    $shareImageAlt = 'Lady Ann Coming Soon birthday invitation artwork';
 @endphp
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#780606"><meta name="description" content="An evening of disco glamour celebrating {{ $event->celebrant_name }} on {{ $eventDate->format('F j, Y') }}."><title>{{ $event->title }} · {{ $event->celebrant_name }}</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#780606"><meta name="description" content="{{ $pageDescription }}"><title>{{ $pageTitle }}</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ route('invitation') }}">
+<meta property="og:title" content="{{ $pageTitle }}">
+<meta property="og:description" content="{{ $pageDescription }}">
+<meta property="og:image" content="{{ $shareImage }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="3750">
+<meta property="og:image:height" content="1969">
+<meta property="og:image:alt" content="{{ $shareImageAlt }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ $shareImage }}">
+<meta name="twitter:image:alt" content="{{ $shareImageAlt }}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 @vite(['resources/css/invitation.css', 'resources/js/invitation.js'])
 <style>:root { --host-accent: #D9B66D; --host-secondary: #C7C9CE; }</style>
