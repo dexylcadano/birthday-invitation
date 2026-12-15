@@ -2,7 +2,7 @@
     $eventDate = $event->event_at->copy()->timezone($event->timezone);
     $pageTitle = $event->title . ' · ' . $event->celebrant_name;
     $pageDescription = 'An evening of disco glamour celebrating ' . $event->celebrant_name . ' on ' . $eventDate->format('F j, Y') . '.';
-    $shareImage = asset('images/ladyann%20coming%20soon.jpg');
+    $shareImage = asset('images/invitation-share.jpg');
     $shareImageAlt = 'Lady Ann Coming Soon birthday invitation artwork';
 @endphp
 <!doctype html>
@@ -13,8 +13,8 @@
 <meta property="og:description" content="{{ $pageDescription }}">
 <meta property="og:image" content="{{ $shareImage }}">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="3750">
-<meta property="og:image:height" content="1969">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ $shareImageAlt }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{ $shareImage }}">
